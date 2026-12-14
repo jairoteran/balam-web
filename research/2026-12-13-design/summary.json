@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-13",
+  "pages": 383,
+  "brands": 78,
+  "rawResponses": 403,
+  "excluded": 20,
+  "failedRequests": 47,
+  "method": "Nueva lectura estructural automatizada de HTML público, complementada por lectura cualitativa y una selección visual. No son cientos de inspecciones visuales.",
+  "visual": {
+    "attempted": 10,
+    "usableWithLimitations": 7,
+    "blockedOrFailed": [
+      "AIRE: navegación cerrada durante captura",
+      "Six Senses: acceso denegado",
+      "Ananda: verificación de seguridad"
+    ],
+    "limitations": "Varias capturas tienen banners de consentimiento, ventanas promocionales o recursos incompletos; se documentan, no se eluden."
+  },
+  "patterns": {
+    "booking": 285,
+    "prices": 204,
+    "search": 161
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "approved": false,
+  "approvedAt": "",
+  "controllerName": "",
+  "controllerTaxId": "",
+  "controllerAddress": "",
+  "bookingRetentionDays": null,
+  "technicalLogRetentionDays": null,
+  "providers": [],
+  "reviewed": {
+    "providers": false,
+    "rightsProcedure": false,
+    "securityAndIncidents": false,
+    "healthServices": false,
+    "reservationTerms": false,
+    "imageRights": false,
+    "accessibility": false
+  }
+}

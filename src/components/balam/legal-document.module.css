@@ -1,0 +1,22 @@
+.page { background: #fbf8f5; color: #3d2831; padding: 48px 0 64px; }
+.inner { width: min(960px, calc(100% - 64px)); margin: 0 auto; }
+.eyebrow { font: 500 11px/1.7 var(--font-text); color: #876575; margin-bottom: 18px !important; }
+.page h1 { font: 400 clamp(42px,5vw,68px)/1.1 var(--font-display); letter-spacing: -.04em; color: #592434; }
+.intro { margin-top: 24px !important; max-width: 72ch; font-size: 15px; line-height: 1.85; }
+.status { margin: 30px 0; padding: 22px 24px; border: 1px solid #d8bdc8; border-left: 3px solid #946076; background: #f5edf1; font-size: 13px; line-height: 1.9; color: #6c4053; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 28px; border-bottom: 1px solid #ddcbd3; }
+.page .links a { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid #a37d8d; padding: 10px 16px; color: #592434; font-size: 12px; }
+.links a[aria-current="page"] { background: #592434; color: #fff; }
+.section { padding-top: 32px; scroll-margin-top: 24px; }
+.page .section h2 { font: 400 30px/1.2 var(--font-display); letter-spacing: -.03em; margin-bottom: 18px; color: #592434; }
+.section p, .section li { font: 400 14px/1.9 var(--font-text); color: #69545e; }
+.section p + p { margin-top: 14px; }
+.section ul { padding-left: 22px; margin: 14px 0; }
+.section li { margin-bottom: 10px; }
+.section a { color: #592434; text-decoration: underline !important; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.identity { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; padding: 24px; margin: 24px 0 0; border: 1px solid #ddcbd3; background: #fff; }
+.identity dt { font: 500 11px/1.6 var(--font-text); color: #876575; }
+.identity dd { margin: 6px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.identity a { color: #592434; text-decoration: underline !important; text-underline-offset: 4px; }
+.page a:focus-visible { outline: 2px solid #946076; outline-offset: 4px; }
+@media(max-width: 600px) { .page { padding-top: 32px; } .inner { width: calc(100% - 48px); } .identity { grid-template-columns: 1fr; padding: 22px; } .status { padding: 20px; } .page .section h2 { font-size: 27px; } }

@@ -1,0 +1,22 @@
+{
+  "reviewDate": "2026-12-12",
+  "pages": 277,
+  "brands": 56,
+  "attemptedBrands": 65,
+  "excluded": 14,
+  "failed": 28,
+  "method": "Lectura estructural automatizada de HTML público; revisión cualitativa aparte. No es una revisión visual de todas las URLs ni una muestra aleatoria.",
+  "segments": {
+    "facial": 19,
+    "salon": 91,
+    "nails": 46,
+    "spa": 35,
+    "salon-retail": 6,
+    "brows": 12,
+    "lashes": 10,
+    "booking": 18,
+    "retail-traffic": 7,
+    "retail": 24,
+    "retail-spa": 9
+  }
+}

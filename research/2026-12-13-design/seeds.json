@@ -1,0 +1,452 @@
+[
+  [
+    "Hershesons",
+    "https://www.hershesons.com/",
+    "salon"
+  ],
+  [
+    "Duck & Dry",
+    "https://duckanddry.com/",
+    "salon"
+  ],
+  [
+    "FaceGym",
+    "https://facegym.com/",
+    "facial"
+  ],
+  [
+    "Townhouse",
+    "https://townhousebeauty.com/",
+    "nails"
+  ],
+  [
+    "MiniLuxe",
+    "https://miniluxe.com/",
+    "nails"
+  ],
+  [
+    "Paintbox",
+    "https://paint-box.com/",
+    "nails"
+  ],
+  [
+    "Tenoverten",
+    "https://tenoverten.com/",
+    "nails"
+  ],
+  [
+    "Sundays",
+    "https://dearsundays.com/",
+    "nails"
+  ],
+  [
+    "Glosslab",
+    "https://www.glosslab.com/",
+    "nails"
+  ],
+  [
+    "Varnish Lane",
+    "https://www.varnishlane.com/",
+    "nails"
+  ],
+  [
+    "Bellacures",
+    "https://bellacures.com/",
+    "nails"
+  ],
+  [
+    "Frenchies",
+    "https://frenchiesnails.com/",
+    "nails"
+  ],
+  [
+    "Paint Nail Bar",
+    "https://www.paintnailbar.com/",
+    "nails"
+  ],
+  [
+    "Glowbar",
+    "https://glowbar.com/",
+    "facial"
+  ],
+  [
+    "Heyday",
+    "https://www.heydayskincare.com/",
+    "facial"
+  ],
+  [
+    "Skin Laundry",
+    "https://www.skinlaundry.com/",
+    "facial"
+  ],
+  [
+    "Silver Mirror",
+    "https://www.silvermirror.com/",
+    "facial"
+  ],
+  [
+    "Rescue Spa",
+    "https://www.rescuespa.com/",
+    "spa"
+  ],
+  [
+    "Joanna Vargas",
+    "https://joannavargas.com/",
+    "spa"
+  ],
+  [
+    "Joanna Czech",
+    "https://www.joannaczech.com/",
+    "spa"
+  ],
+  [
+    "Shani Darden",
+    "https://www.shanidarden.com/",
+    "spa"
+  ],
+  [
+    "Tracie Martyn",
+    "https://www.traciemartyn.com/",
+    "spa"
+  ],
+  [
+    "Daphne",
+    "https://www.daphne.studio/",
+    "spa"
+  ],
+  [
+    "Drybar",
+    "https://www.drybarshops.com/",
+    "salon"
+  ],
+  [
+    "DryBy",
+    "https://dryby.co.uk/",
+    "salon"
+  ],
+  [
+    "Toni & Guy",
+    "https://toniandguy.com/",
+    "salon"
+  ],
+  [
+    "Rush",
+    "https://www.rush.co.uk/",
+    "salon"
+  ],
+  [
+    "Headmasters",
+    "https://www.headmasters.com/",
+    "salon"
+  ],
+  [
+    "Trevor Sorbie",
+    "https://trevorsorbie.com/",
+    "salon"
+  ],
+  [
+    "Larry King",
+    "https://www.larryking.co.uk/",
+    "salon"
+  ],
+  [
+    "George Northwood",
+    "https://www.georgenorthwood.com/",
+    "salon"
+  ],
+  [
+    "Daniel Galvin",
+    "https://www.danielgalvin.com/",
+    "salon"
+  ],
+  [
+    "Josh Wood",
+    "https://joshwoodcolour.com/",
+    "salon"
+  ],
+  [
+    "Neville",
+    "https://nevillehairandbeauty.net/",
+    "salon"
+  ],
+  [
+    "Taylor Taylor",
+    "https://taylortaylorlondon.com/",
+    "salon"
+  ],
+  [
+    "Haris",
+    "https://harissalon.com/",
+    "salon"
+  ],
+  [
+    "Blue Tit",
+    "https://bluetitlondon.com/",
+    "salon"
+  ],
+  [
+    "Live True",
+    "https://livetruelondon.com/",
+    "salon"
+  ],
+  [
+    "Gielly Green",
+    "https://giellygreen.co.uk/",
+    "salon"
+  ],
+  [
+    "Percy & Reed",
+    "https://www.percyandreed.com/",
+    "salon"
+  ],
+  [
+    "Michael Van Clarke",
+    "https://www.vanclarke.com/",
+    "salon"
+  ],
+  [
+    "Nicky Clarke",
+    "https://www.nickyclarke.com/",
+    "salon"
+  ],
+  [
+    "Richard Ward",
+    "https://www.richardward.com/",
+    "salon"
+  ],
+  [
+    "Sassoon",
+    "https://www.sassoon-salon.com/",
+    "salon"
+  ],
+  [
+    "Aveda",
+    "https://www.aveda.com/",
+    "salon-retail"
+  ],
+  [
+    "Blink Brow Bar",
+    "https://bbb-london.com/",
+    "brows"
+  ],
+  [
+    "Browhaus",
+    "https://www.browhaus.com/",
+    "brows"
+  ],
+  [
+    "Amazing Lash",
+    "https://www.amazinglashstudio.com/",
+    "lashes"
+  ],
+  [
+    "Deka Lash",
+    "https://dekalash.com/",
+    "lashes"
+  ],
+  [
+    "Benefit",
+    "https://www.benefitcosmetics.com/en-us",
+    "brows-retail"
+  ],
+  [
+    "Fresha",
+    "https://www.fresha.com/",
+    "booking"
+  ],
+  [
+    "Treatwell",
+    "https://www.treatwell.co.uk/",
+    "booking"
+  ],
+  [
+    "Booksy",
+    "https://booksy.com/en-us/",
+    "booking"
+  ],
+  [
+    "Vagaro",
+    "https://www.vagaro.com/",
+    "booking"
+  ],
+  [
+    "Sephora",
+    "https://www.sephora.com/",
+    "retail-traffic"
+  ],
+  [
+    "Ulta",
+    "https://www.ulta.com/",
+    "retail-traffic"
+  ],
+  [
+    "Charlotte Tilbury",
+    "https://www.charlottetilbury.com/uk",
+    "retail"
+  ],
+  [
+    "Space NK",
+    "https://www.spacenk.com/uk",
+    "retail"
+  ],
+  [
+    "Cult Beauty",
+    "https://www.cultbeauty.co.uk/",
+    "retail"
+  ],
+  [
+    "Mecca",
+    "https://www.mecca.com/en-au/",
+    "retail"
+  ],
+  [
+    "Rituals",
+    "https://www.rituals.com/en-us/home",
+    "retail-spa"
+  ],
+  [
+    "Clarins",
+    "https://www.clarins.co.uk/",
+    "retail-spa"
+  ],
+  [
+    "Cowshed",
+    "https://www.cowshed.com/",
+    "spa"
+  ],
+  [
+    "Bamford",
+    "https://www.bamford.com/",
+    "spa"
+  ],
+  [
+    "Babor",
+    "https://www.babor.com/",
+    "spa-retail"
+  ],
+  [
+    "AIRE",
+    "https://beaire.com/en",
+    "wellness"
+  ],
+  [
+    "Six Senses",
+    "https://www.sixsenses.com/en/wellness-spa/",
+    "wellness"
+  ],
+  [
+    "Lanserhof",
+    "https://lanserhof.com/en",
+    "wellness"
+  ],
+  [
+    "Aman",
+    "https://www.aman.com/",
+    "wellness"
+  ],
+  [
+    "Sensei",
+    "https://sensei.com/",
+    "wellness"
+  ],
+  [
+    "The Well",
+    "https://www.the-well.com/",
+    "wellness"
+  ],
+  [
+    "Kamalaya",
+    "https://kamalaya.com/",
+    "wellness"
+  ],
+  [
+    "Ananda",
+    "https://www.anandaspa.com/",
+    "wellness"
+  ],
+  [
+    "Chiva Som",
+    "https://www.chivasom.com/en/",
+    "wellness"
+  ],
+  [
+    "SHA",
+    "https://shawellness.com/en/",
+    "wellness"
+  ],
+  [
+    "Euphoria Retreat",
+    "https://www.euphoriaretreat.com/",
+    "wellness"
+  ],
+  [
+    "Chenot",
+    "https://www.chenot.com/",
+    "wellness"
+  ],
+  [
+    "COMO",
+    "https://www.comohotels.com/",
+    "wellness"
+  ],
+  [
+    "Bulgari Spa",
+    "https://www.bulgarihotels.com/en_US/london/spa-and-fitness/the-bulgari-spa",
+    "wellness"
+  ],
+  [
+    "La Reserve",
+    "https://www.lareserve-ramatuelle.com/",
+    "wellness"
+  ],
+  [
+    "Auberge",
+    "https://auberge.com/",
+    "wellness"
+  ],
+  [
+    "Susanne Kaufmann",
+    "https://www.susannekaufmann.com/",
+    "wellness"
+  ],
+  [
+    "Viceroy",
+    "https://www.viceroyhotelsandresorts.com/",
+    "wellness"
+  ],
+  [
+    "The Newt",
+    "https://thenewtinsomerset.com/",
+    "wellness"
+  ],
+  [
+    "Estelle Manor",
+    "https://estellemanor.com/",
+    "wellness"
+  ],
+  [
+    "Soho House",
+    "https://www.sohohouse.com/",
+    "wellness"
+  ],
+  [
+    "Banya No1",
+    "https://gobanya.co.uk/",
+    "wellness"
+  ],
+  [
+    "Bathhouse",
+    "https://www.abathhouse.com/",
+    "wellness"
+  ],
+  [
+    "Othership",
+    "https://www.othership.us/",
+    "wellness"
+  ],
+  [
+    "Remedy Place",
+    "https://www.remedyplace.com/",
+    "wellness"
+  ]
+]

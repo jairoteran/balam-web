@@ -1,0 +1,112 @@
+.directory {
+  background: #280710;
+  color: #f7eee5;
+  padding: 64px 0 48px;
+}
+.heading {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 64px;
+  align-items: end;
+  margin-bottom: 48px;
+  animation: headingEnter 700ms cubic-bezier(.22,1,.36,1) both;
+}
+.heading > div:first-child > p { margin-bottom: 24px; color: #d6bab8; }
+.directory .heading h1 { font-size: clamp(74px, 8vw, 124px); line-height: .98; }
+.intro { max-width: 365px; justify-self: end; }
+.intro > p { font-size: 16px; line-height: 1.8; }
+.intro > span { display: block; border-top: 1px solid #f7eee540; padding-top: 20px; margin-top: 26px; font-size: 12px; color: #d6bab8; }
+.grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 24px; }
+.card {
+  position: relative;
+  grid-column: span 4;
+  height: 450px;
+  overflow: hidden;
+  color: #f7eee5;
+  background: #390b17;
+  isolation: isolate;
+  border: 1px solid #f7eee54a;
+  transition: border-color 250ms, transform 350ms;
+}
+.card:nth-child(1), .card:nth-child(6) { grid-column: span 7; height: 520px; }
+.card:nth-child(2), .card:nth-child(7) { grid-column: span 5; height: 520px; }
+.card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: center 32%; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg,#16030b30,transparent 24%,#16030b60 48%,#16030bf2 100%);
+}
+.card[data-category="maquillaje"] > img { object-position: center 36%; }
+.card[data-category="corporales"] > img { object-position: center 60%; }
+.card[data-category="estetica"] > img { object-position: center 40%; }
+.count { position: absolute; z-index: 1; top: 28px; left: 30px; font-size: 12px; }
+.words { position: absolute; z-index: 1; left: 30px; right: 30px; bottom: 30px; }
+.directory .card h2 { font-size: clamp(34px,3.3vw,52px); line-height: 1.04; max-width: 560px; }
+.directory .card:nth-child(1) h2, .directory .card:nth-child(6) h2 { font-size: clamp(54px,5vw,80px); }
+.words > p { font-size: 13px; line-height: 1.65; color: #e6cdd0; margin-top: 18px; max-width: 44ch; }
+.cardFoot { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #f7eee54a; }
+.sample { font-size: 11px; line-height: 1.5; max-width: 60%; }
+.sample > strong { display: block; font-weight: 400; font-size: 18px; margin-top: 5px; }
+.sample > strong:last-child { text-wrap: balance; }
+.action { display: inline-flex; justify-content: center; align-items: center; padding: 12px 18px; min-height: 46px; border: 1px solid #f7eee5; font-size: 12px; white-space: nowrap; transition: color 250ms, background 250ms; }
+.card:hover { border-color: #efc4ae; transform: translateY(-2px); }
+.card:hover > img { transform: scale(1.025); }
+.card:hover .action { background: #f7eee5; color: #390b17; }
+.card:focus-visible { outline-offset: -6px; }
+.notes { display: flex; justify-content: space-between; gap: 40px; margin-top: 30px; padding-top: 22px; border-top: 1px solid #f7eee52c; font-size: 11px; color: #c8a9b0; }
+.notes > p { max-width: 45ch; }
+@keyframes headingEnter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1100px) {
+  .cardFoot { flex-direction: column; align-items: start; gap: 14px; }
+  .sample { max-width: 100%; }
+  .directory .card h2 { font-size: 40px; }
+}
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+  .card, .card:nth-child(n) { grid-column: span 1; height: 500px; }
+  .card:last-child { grid-column: 1 / -1; height: 400px; }
+  .directory .card:nth-child(n) h2 { font-size: 44px; }
+  .heading { gap: 36px; }
+  .intro > p { font-size: 14px; }
+  .count { top: 24px; left: 24px; }
+  .words { left: 24px; right: 24px; bottom: 26px; }
+  .card:last-child .cardFoot { flex-direction: row; align-items: end; }
+}
+@media (max-width: 700px) {
+  .directory { padding: 46px 0 36px; }
+  .heading { grid-template-columns: 1fr; gap: 26px; margin-bottom: 34px; }
+  .directory .heading h1 { font-size: clamp(58px,16vw,84px); }
+  .heading > div:first-child > p { margin-bottom: 22px; font-size: 10px; }
+  .intro { justify-self: start; max-width: 100%; }
+  .intro > span { margin-top: 20px; padding-top: 18px; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .card, .card:nth-child(n) { grid-column: auto; height: 490px; }
+  .directory .card:nth-child(n) h2 { font-size: 48px; }
+  .cardFoot, .card:last-child .cardFoot { flex-direction: row; align-items: end; gap: 14px; margin-top: 24px; padding-top: 20px; }
+  .sample { max-width: 52%; }
+  .sample > strong { font-size: 18px; }
+  .action { padding: 11px 14px; }
+  .notes { flex-direction: column; gap: 14px; margin-top: 24px; }
+}
+@media (max-width: 360px) {
+  .words { left: 20px; right: 20px; }
+  .directory .card:nth-child(n) h2 { font-size: 42px; }
+  .cardFoot, .card:last-child .cardFoot { flex-direction: column; align-items: start; gap: 14px; }
+  .sample { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heading { animation: none; }
+  .card, .card > img, .action { transition: none; }
+  .card:hover { transform: none; }
+  .card:hover > img { transform: none; }
+}
+
+/* La búsqueda tiene prioridad sobre la portada editorial del catálogo. */
+.directory { padding-top: 38px; }
+.heading { grid-template-columns: 1.2fr 1fr; margin-bottom: 28px; gap: 50px; }
+.directory .heading h1 { font-size: clamp(58px,6.2vw,88px); }
+.heading > div:first-child > p { margin-bottom: 18px; }
+.intro > p { font-size: 14px; }
+@media(max-width: 700px) { .directory { padding-top: 30px; } .heading { grid-template-columns: 1fr; gap: 20px; margin-bottom: 26px; } .directory .heading h1 { font-size: 56px; } .heading > div:first-child > p { margin-bottom: 16px; } .intro > p { font-size: 13px; } }

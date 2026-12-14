@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { BalamShell } from "@/components/balam/balam-shell";
+import { Bodoni_Moda, Manrope } from "next/font/google";
+
+const displayFont = Bodoni_Moda({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap", variable: "--font-balam-display" });
+const textFont = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-balam-text" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001"),
@@ -28,5 +32,5 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <html lang="es"><body><BalamShell>{children}</BalamShell></body></html>;
+  return <html lang="es" className={`${displayFont.variable} ${textFont.variable}`}><body><BalamShell>{children}</BalamShell></body></html>;
 }

@@ -1,0 +1,532 @@
+{
+  "reviewedAt": "2026-12-13",
+  "origins": [
+    "http://127.0.0.1:3001",
+    "https://fonts.googleapis.com",
+    "https://fonts.gstatic.com"
+  ],
+  "cookies": [],
+  "storage": [
+    {
+      "route": "/",
+      "cookies": "",
+      "localStorageKeys": [],
+      "sessionStorageKeys": []
+    },
+    {
+      "route": "/servicios",
+      "cookies": "",
+      "localStorageKeys": [],
+      "sessionStorageKeys": []
+    },
+    {
+      "route": "/contacto",
+      "cookies": "",
+      "localStorageKeys": [],
+      "sessionStorageKeys": []
+    }
+  ],
+  "setCookieOrigins": [],
+  "requests": [
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/wordmark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/campaign-960.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/d0b7126344a8f641.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/740fabbd03d60262.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/1b25305695302f19.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/webpack-b7a6c510721192f3.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/4feb5d8d-83b2cb721863ad72.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/100-067ad1712558e293.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/main-app-6b4a4a2bf695d4dd.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/51-9afe77e05178f6ff.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/55-42c4bbd7c8a39a82.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/layout-445b1637026a5216.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/not-found-a5e894348d826d17.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/850-de0501ebf6d37c6d.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/page-1a3f697a64c619c6.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.googleapis.com",
+      "path": "/css2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oU7a8Id4tA.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZKMNItnDI.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mirada-1600.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/detail-1600.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/skin-1600.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mirada-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/detail-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/skin-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/moments.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/lib.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/word-highlight/moment.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/word-highlight/moment.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/wordmark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/d0b7126344a8f641.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/740fabbd03d60262.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/1b25305695302f19.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/webpack-b7a6c510721192f3.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/4feb5d8d-83b2cb721863ad72.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/100-067ad1712558e293.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/main-app-6b4a4a2bf695d4dd.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/51-9afe77e05178f6ff.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/55-42c4bbd7c8a39a82.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/layout-445b1637026a5216.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/not-found-a5e894348d826d17.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/850-de0501ebf6d37c6d.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/servicios/page-b32d8841475e6980.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.googleapis.com",
+      "path": "/css2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZKMNItnDI.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oU7a8Id4tA.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mirada-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/detail-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/skin-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/noir-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/body-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/bride-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/aesthetic-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/moments.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/novias",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/esencia",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/contacto",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/lib.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/contacto",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios/maquillaje",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/wordmark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/d0b7126344a8f641.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/740fabbd03d60262.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/1b25305695302f19.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/webpack-b7a6c510721192f3.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/4feb5d8d-83b2cb721863ad72.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/100-067ad1712558e293.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/main-app-6b4a4a2bf695d4dd.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/51-9afe77e05178f6ff.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/55-42c4bbd7c8a39a82.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/layout-445b1637026a5216.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/not-found-a5e894348d826d17.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/850-de0501ebf6d37c6d.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/contacto/page-60e958855f41dd59.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.googleapis.com",
+      "path": "/css2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZKMNItnDI.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oU7a8Id4tA.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "https://fonts.gstatic.com",
+      "path": "/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/contacto",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/novias",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/moments.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    }
+  ]
+}

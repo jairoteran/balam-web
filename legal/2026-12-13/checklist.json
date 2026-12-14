@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-13",
+  "jurisdiction": "Ecuador; local en Ambato",
+  "status": "Revision preliminar. No certifica cumplimiento ni autoriza la publicacion o actividad sanitaria.",
+  "items": [
+    {
+      "topic": "Identificación del prestador y responsable",
+      "kind": "Obligación / dato pendiente",
+      "priority": "Alta",
+      "observed": "Marca, teléfono y correo conocidos; no constan nombre legal, RUC ni domicilio legal.",
+      "action": "Obtener esos datos del titular y comprobar su exactitud. No usar el CV, el nombre del desarrollador ni el mapa como sustitutos automáticos.",
+      "basis": "LOPDP art. 12; información al consumidor"
+    },
+    {
+      "topic": "Aviso de privacidad e información por capas",
+      "kind": "Obligación",
+      "priority": "Alta",
+      "observed": "Añadida página /privacidad y enlaces desde el formulario; borrador visible y no indexado.",
+      "action": "Completar los 17 puntos del artículo 12, revisar bases y destinatarios y aprobar el texto antes de recoger citas reales.",
+      "basis": "LOPDP arts. 7, 8 y 12; criterios SPDP"
+    },
+    {
+      "topic": "Cookies y almacenamiento",
+      "kind": "Verificación técnica y obligación según tecnología",
+      "priority": "Alta",
+      "observed": "Antes: 0 cookies y almacenamiento persistente vacío; conexiones a Google Fonts. Después: fuentes autoalojadas, 0 cookies y solo origen local en rutas revisadas.",
+      "action": "No añadir un banner ficticio. Si se incorporan analítica, publicidad o contenido opcional, inventariar datos, revisar base y bloquear lo que requiera consentimiento hasta una elección válida; permitir retirar esa elección. Repetir el examen en producción.",
+      "basis": "LOPDP y tecnología real; política institucional SPDP como referencia descriptiva"
+    },
+    {
+      "topic": "Recogida de citas y acreditación del aviso",
+      "kind": "Medida técnica implementada",
+      "priority": "Alta",
+      "observed": "Demo: no se envían datos de prueba para reservar. Flujo real preparado para exigir lectura del aviso y versión vigente, y registrar versión y fecha de reconocimiento.",
+      "action": "Esta constancia no es consentimiento universal ni habilita marketing o datos clínicos. Validar la base precontractual para la finalidad administrativa.",
+      "basis": "LOPDP art. 7.5 y criterio SPDP"
+    },
+    {
+      "topic": "Conservación, eliminación y copias",
+      "kind": "Obligación organizativa pendiente",
+      "priority": "Alta",
+      "observed": "Plazos desconocidos; configuración legal sin aprobación y agenda real bloqueada.",
+      "action": "Definir plazos por finalidad, justificación y excepciones, eliminación/bloqueo, tratamiento de copias y registros y responsables de ejecutarlo. No se inventó un plazo de 30/90 días para el negocio.",
+      "basis": "LOPDP: limitación de conservación y seguridad"
+    },
+    {
+      "topic": "Proveedores y datos fuera de Ecuador",
+      "kind": "Obligación según relación real",
+      "priority": "Alta",
+      "observed": "No se ha conectado PostgreSQL ni SMTP reales. WhatsApp y Gmail se utilizan como canales de contacto; mapas son enlaces, no incrustaciones.",
+      "action": "Identificar nombres, contratos, países, subencargados, acceso y finalidades. Distinguir encargado y responsable independiente: un encargado extranjero no es automáticamente una transferencia bajo el art. 23. Revisar las comunicaciones que sí lo sean.",
+      "basis": "Resoluciones SPDP 2025-0006 y 2026-0004"
+    },
+    {
+      "topic": "Ejercicio de derechos",
+      "kind": "Obligación operativa pendiente",
+      "priority": "Alta",
+      "observed": "Canal de correo visible; no existe una cuenta de cliente con autoservicio de derechos.",
+      "action": "Aprobar procedimiento, verificación proporcional de identidad, registro de solicitudes, responsables, plazos por derecho, portabilidad y respuesta. No pedir cédulas/historias clínicas por defecto.",
+      "basis": "LOPDP; RGLOPDP y normas aplicables"
+    },
+    {
+      "topic": "Seguridad e incidentes",
+      "kind": "Obligación técnica y organizativa",
+      "priority": "Alta",
+      "observed": "Cabeceras de seguridad y privacidad añadidas; sin sistema de usuarios públicos ni API pública de lectura de citas. No se hizo una auditoría de seguridad integral.",
+      "action": "Antes de publicar: HTTPS, accesos mínimos, autenticación para la gestión, secretos, protección de DB/correo, copias, registros minimizados y plan de incidentes. Definir cuándo y cómo notificar según normativa ecuatoriana.",
+      "basis": "LOPDP y Resolución 2026-0040"
+    },
+    {
+      "topic": "Medicina estética y datos de salud",
+      "kind": "Según actividad; revisión especializada",
+      "priority": "Alta",
+      "observed": "El catálogo incluye procedimientos médicos/invasivos; no se han acreditado permisos, responsables ni cartera sanitaria. La reserva no recoge historias clínicas.",
+      "action": "Confirmar habilitación de profesionales y establecimiento, productos, cartera y reglas publicitarias. Revisar si la elección del servicio revela información de salud. La valoración y el consentimiento informado clínico son procesos separados del aviso web.",
+      "basis": "ARCSA/ACESS; LOPDP; revisar nueva Resolución 2026-0055 y su vigencia"
+    },
+    {
+      "topic": "Delegado de protección de datos",
+      "kind": "Según supuestos normativos",
+      "priority": "Alta",
+      "observed": "No se determinó su obligatoriedad para BALAM.",
+      "action": "Comprobar actividad sanitaria, obligación de historias clínicas, forma de ejercicio, escala y restantes supuestos. No nombrar al desarrollador o a la gerente por defecto.",
+      "basis": "LOPDP y Resolución 2025-0028, art. 10.7"
+    },
+    {
+      "topic": "Precios, cancelación, anticipos y reclamaciones",
+      "kind": "Obligación comercial pendiente",
+      "priority": "Alta",
+      "observed": "Tarifario preliminar, valores desde/rangos; no se cobra en la web y no se han inventado penalizaciones. /condiciones lo declara.",
+      "action": "Confirmar precio total e impuestos, extras, unidades, inclusiones, confirmación, cambios, cancelación, anticipos/reembolsos y canal de reclamaciones. No añadir renuncias a derechos ni declarar todos los anticipos no reembolsables.",
+      "basis": "Defensa del consumidor arts. 17 y 19; comercio electrónico art. 50"
+    },
+    {
+      "topic": "Fotografías, testimonios y marca",
+      "kind": "Derechos de propiedad e imagen",
+      "priority": "Media",
+      "observed": "Imágenes de referencia identificadas y créditos existentes; licencias OFL de fuentes incorporadas.",
+      "action": "Verificar origen/licencia de cada imagen y titularidad o permiso de logo/naming. Para trabajos reales, separar autorización publicitaria de imágenes del consentimiento del tratamiento y de la cita, especialmente si hay menores o salud.",
+      "basis": "Licencias de recursos, derechos de imagen y LOPDP"
+    },
+    {
+      "topic": "Accesibilidad",
+      "kind": "Obligación de accesibilidad / evaluación pendiente",
+      "priority": "Alta",
+      "observed": "Etiquetas, navegación con teclado, foco y movimiento reducido presentes; página /accesibilidad honesta. No existe certificación completa.",
+      "action": "Auditar contraste, zoom, reflujo, lectores de pantalla, formularios y contenidos. Validar norma técnica aplicable; no sustituirlo por un widget o una declaración de cumplimiento no probada.",
+      "basis": "Ley Orgánica de las Personas con Discapacidad, art. 74"
+    },
+    {
+      "topic": "Atención a menores",
+      "kind": "Según usuarios y tratamientos",
+      "priority": "Alta",
+      "observed": "Se ofertan servicios para quinceañeras y no se recoge fecha de nacimiento.",
+      "action": "Definir un procedimiento adecuado a la edad, representación y tratamiento. Revisar reglas específicas; no asumir una única edad de consentimiento para todos los usos ni pedir más datos de los necesarios.",
+      "basis": "LOPDP y normativa sanitaria aplicable"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LOPDP",
+      "url": "https://www.gob.ec/sites/default/files/regulations/2022-08/Ley-Org%C3%A1nica-Protecci%C3%B3n-Datos-Personales.pdf",
+      "scope": "Artículos 7, 8, 10, 12, derechos, categorías especiales, seguridad y responsables."
+    },
+    {
+      "title": "Criterio SPDP sobre información y consentimiento",
+      "url": "https://www.spdp.gob.ec/docs/consultas-absueltas/2025-2/oficio-n-spdp-ird-2025-0126-o/",
+      "scope": "Distingue informar de solicitar consentimiento cuando existe otra base legitimadora. Es orientación institucional; no sustituye el análisis del caso."
+    },
+    {
+      "title": "SPDP: contenido del aviso",
+      "url": "https://www.spdp.gob.ec/docs/consultas-absueltas/2026-2/oficio-n-spdp-ird-2026-0028-o/",
+      "scope": "Consulta sobre los 17 puntos del artículo 12; revisar cada uno, incluidos los no aplicables."
+    },
+    {
+      "title": "SPDP: cookies de su propio portal",
+      "url": "https://www.spdp.gob.ec/politica-de-cookies/",
+      "scope": "Referencia institucional descriptiva; no se utiliza como una norma general que exima a toda web."
+    },
+    {
+      "title": "Transferencias y encargo, Resolución 2026-0004",
+      "url": "https://www.spdp.gob.ec/wp-content/uploads/2026/12/SPDP-SPD-2026-0004-R.pdf",
+      "scope": "Artículo 23: el encargo no constituye transferencia/comunicación. Clasificar cada relación real antes de escoger el régimen."
+    },
+    {
+      "title": "Contratos, Resolución 2025-0006",
+      "url": "https://www.spdp.gob.ec/wp-content/uploads/2026/11/06.01.01-SPDP-SPD-2025-0006-R-clausulas-para-contratos-en-Ecuador-signed.pdf",
+      "scope": "Documentar las relaciones contractuales que impliquen datos personales."
+    },
+    {
+      "title": "Delegado, Resolución 2025-0028",
+      "url": "https://www.spdp.gob.ec/wp-content/uploads/2026/11/28.01.01-SPSP-SPD-2025-0028-R-Reglamento-Delegado-de-Proteccion-de-Datos-Personales-signed.pdf",
+      "scope": "Artículo 10.7: actores de salud obligados a historias clínicas, con excepción para profesionales en ejercicio particular. Revisar demás supuestos y gran escala."
+    },
+    {
+      "title": "Vulneraciones, Resolución 2026-0040",
+      "url": "https://www.spdp.gob.ec/wp-content/uploads/2026/10/SPDP-SPD-2026-0040-r.pdf",
+      "scope": "Procedimiento y términos de notificación; no copiar automáticamente plazos europeos."
+    },
+    {
+      "title": "Datos de salud, Resolución 2026-0055",
+      "url": "https://www.spdp.gob.ec/wp-content/uploads/2026/12/55.01.01-SPDP-SPD-2026-0055-R-Normativa-general-tratamiento-de-datos-de-salud-signed.pdf",
+      "scope": "Firmada el 9/12/2026. La disposición final condiciona su vigencia a publicación en Registro Oficial. Esa publicación no se confirmó en esta revisión; verificar antes de aplicarla como vigente."
+    },
+    {
+      "title": "Defensa del consumidor",
+      "url": "https://www.produccion.gob.ec/wp-content/uploads/2025/03/LEY-ORGANICA-DE-DEFENSA-DEL-CONSUMIDOR_2022_02_11.pdf",
+      "scope": "Información veraz y precio final, especialmente artículos 17 y 19. Confirmar texto consolidado aplicable al cierre jurídico."
+    },
+    {
+      "title": "Comercio electrónico",
+      "url": "https://controlhidrocarburos.gob.ec/wp-content/uploads/downloads/2026/05/Ley-de-Comercio-Electronico.pdf",
+      "scope": "Artículo 50: información, requisitos, condiciones y restricciones del servicio."
+    },
+    {
+      "title": "ARCSA: actividades de estética",
+      "url": "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2025/12/IE-B.3.4.1-PF-01_Descriptivo-de-establecimientos-sujetos-a-vigilancia-y-control-sanitario-V-8.0.pdf",
+      "scope": "Diferencia servicios cosméticos superficiales de actividades médicas/invasivas sujetas a ACESS."
+    },
+    {
+      "title": "Publicidad de procedimientos quirúrgicos estéticos",
+      "url": "https://www.salud.gob.ec/nuevo-instructivo-regula-la-publicidad-de-procedimientos-quirurgicos-con-fines-esteticos/",
+      "scope": "Su ámbito es específico; no extrapolarlo automáticamente a cualquier servicio de belleza."
+    },
+    {
+      "title": "Accesibilidad: ley de 2025",
+      "url": "https://www.asambleanacional.gob.ec/es/system/files/ro_12.pdf",
+      "scope": "Ley Orgánica de las Personas con Discapacidad, artículo 74: sitios web accesibles de instituciones públicas y privadas."
+    },
+    {
+      "title": "Licencia Pexels",
+      "url": "https://www.pexels.com/license/",
+      "scope": "No implicar que las personas fotografiadas avalan el negocio. Revisar cada recurso y los permisos de imagen aplicables."
+    },
+    {
+      "title": "Google Fonts: licencia de distribución",
+      "url": "https://github.com/google/fonts/blob/main/README.md",
+      "scope": "Cada familia incluye su licencia; se guardaron las copias OFL de Bodoni Moda y Manrope."
+    }
+  ],
+  "missingBusinessData": [
+    "Nombre o razon social del titular/responsable",
+    "RUC",
+    "Domicilio legal por escrito",
+    "Profesionales y habilitaciones sanitarias/cartera aplicable",
+    "Alojamiento, DB, correo y condiciones contractuales",
+    "Plazos y procedimiento de conservacion, eliminacion, copias y derechos",
+    "Condiciones finales de precios, cambios, cancelaciones y anticipos",
+    "Permisos de imagen, testimonios y marca",
+    "Evaluacion de DPD y tratamiento de datos de salud",
+    "Revision de accesibilidad y seguridad antes de publicar"
+  ]
+}

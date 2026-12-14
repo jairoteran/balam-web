@@ -1,0 +1,142 @@
+[
+  {
+    "brand": "Tenoverten",
+    "url": "https://tenoverten.com/pages/salons",
+    "error": "HTTP 404"
+  },
+  {
+    "brand": "Sundays",
+    "url": "https://dearsundays.com/collections/nail-polish",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Heyday",
+    "url": "https://www.heydayskincare.com/collections/spot-treatments",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Skin Laundry",
+    "url": "https://www.skinlaundry.com/",
+    "error": "Challenge or empty content"
+  },
+  {
+    "brand": "Shani Darden",
+    "url": "https://www.shanidarden.com/collections/masks",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Rescue Spa",
+    "url": "https://rescuespa.com/collections/biologique-recherche-treatment",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Joanna Czech",
+    "url": "https://www.joannaczech.com/collections/masks",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Rescue Spa",
+    "url": "https://rescuespa.com/collections/manicures-pedicures",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Joanna Czech",
+    "url": "https://www.joannaczech.com/collections/joanna-czech",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Tracie Martyn",
+    "url": "https://www.traciemartyn.com/collections/all",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Drybar",
+    "url": "https://www.drybarshops.com/",
+    "error": "Challenge or empty content"
+  },
+  {
+    "brand": "Percy & Reed",
+    "url": "https://www.percyandreed.com/collections/hair-treatments-masks-products",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Blue Tit",
+    "url": "https://bluetitlondon.com/services/hair-extensions/",
+    "error": "HTTP 500"
+  },
+  {
+    "brand": "Nicky Clarke",
+    "url": "https://www.nickyclarke.com/",
+    "error": "fetch failed"
+  },
+  {
+    "brand": "Blink Brow Bar",
+    "url": "https://bbb-london.com/collections/all-brows",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Browhaus",
+    "url": "https://www.browhaus.com/collections/festive-sale-26",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Blink Brow Bar",
+    "url": "https://bbb-london.com/collections/brows-gel",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Browhaus",
+    "url": "https://www.browhaus.com/collections/brow-treatments-pricing",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Blink Brow Bar",
+    "url": "https://bbb-london.com/collections/long-lasting-brows",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Browhaus",
+    "url": "https://www.browhaus.com/collections/face-treatments-pricing",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Amazing Lash",
+    "url": "https://www.amazinglashstudio.com/services/build-your-lash-look",
+    "error": "HTTP 403"
+  },
+  {
+    "brand": "Blink Brow Bar",
+    "url": "https://bbb-london.com/collections/natural-brows",
+    "error": "HTTP 429"
+  },
+  {
+    "brand": "Amazing Lash",
+    "url": "https://www.amazinglashstudio.com/services/local-pricing",
+    "error": "HTTP 403"
+  },
+  {
+    "brand": "Amazing Lash",
+    "url": "https://www.amazinglashstudio.com/locations",
+    "error": "HTTP 403"
+  },
+  {
+    "brand": "Benefit",
+    "url": "https://www.benefitcosmetics.com/en-us",
+    "error": "HTTP 403"
+  },
+  {
+    "brand": "Amazing Lash",
+    "url": "https://www.amazinglashstudio.com/about-us/contact-us",
+    "error": "HTTP 403"
+  },
+  {
+    "brand": "Vagaro",
+    "url": "https://www.vagaro.com/",
+    "error": "HTTP 403"
+  },
+  {
+    "brand": "Treatwell",
+    "url": "https://www.treatwell.co.uk/lookbook/looks/",
+    "error": "robots disallow"
+  }
+]

@@ -1,0 +1,520 @@
+{
+  "reviewedAt": "2026-12-13",
+  "origins": [
+    "http://127.0.0.1:3001"
+  ],
+  "cookies": [],
+  "storage": [
+    {
+      "route": "/",
+      "cookies": "",
+      "localStorageKeys": [],
+      "sessionStorageKeys": []
+    },
+    {
+      "route": "/servicios",
+      "cookies": "",
+      "localStorageKeys": [],
+      "sessionStorageKeys": []
+    },
+    {
+      "route": "/contacto",
+      "cookies": "",
+      "localStorageKeys": [],
+      "sessionStorageKeys": []
+    }
+  ],
+  "setCookieOrigins": [],
+  "requests": [
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/wordmark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/campaign-960.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/e66f4b658a1c1646.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/3b62ab84a212c94b.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/1b25305695302f19.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/webpack-85baa7d0a4fa8763.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/4feb5d8d-83b2cb721863ad72.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/100-067ad1712558e293.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/main-app-6b4a4a2bf695d4dd.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/51-9afe77e05178f6ff.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/368-af631114b22b5e5e.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/layout-56265f77ec3fed84.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/not-found-a5e894348d826d17.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/850-3ae85d772c13e631.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/page-71053baef9a4b5f4.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/8760c4774489e4ba-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/0c8ce7d7d9e89600-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/846c4922a524ef2c-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mirada-1600.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/detail-1600.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/skin-1600.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mirada-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/detail-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/skin-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/moments.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/lib.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/word-highlight/moment.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/word-highlight/moment.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/wordmark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/e66f4b658a1c1646.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/3b62ab84a212c94b.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/1b25305695302f19.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/webpack-85baa7d0a4fa8763.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/4feb5d8d-83b2cb721863ad72.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/100-067ad1712558e293.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/main-app-6b4a4a2bf695d4dd.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/51-9afe77e05178f6ff.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/368-af631114b22b5e5e.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/layout-56265f77ec3fed84.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/not-found-a5e894348d826d17.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/850-3ae85d772c13e631.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/servicios/page-7cd89435f5222593.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/846c4922a524ef2c-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/0c8ce7d7d9e89600-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/8760c4774489e4ba-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mirada-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/detail-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/skin-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/noir-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/body-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/bride-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/aesthetic-480.webp",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/novias",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/esencia",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/moments.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/contacto",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/lib.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/contacto",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios/maquillaje",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/wordmark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/e66f4b658a1c1646.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/3b62ab84a212c94b.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/css/1b25305695302f19.css",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/webpack-85baa7d0a4fa8763.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/4feb5d8d-83b2cb721863ad72.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/100-067ad1712558e293.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/main-app-6b4a4a2bf695d4dd.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/51-9afe77e05178f6ff.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/368-af631114b22b5e5e.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/layout-56265f77ec3fed84.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/not-found-a5e894348d826d17.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/850-3ae85d772c13e631.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/chunks/app/contacto/page-500a94249b7387ee.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/846c4922a524ef2c-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/0c8ce7d7d9e89600-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/_next/static/media/8760c4774489e4ba-s.p.woff2",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/experience.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/moments.js",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/mark.png",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/contacto",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/servicios",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/novias",
+      "method": "GET"
+    },
+    {
+      "origin": "http://127.0.0.1:3001",
+      "path": "/moments/lib.js",
+      "method": "GET"
+    }
+  ]
+}
