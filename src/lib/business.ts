@@ -6,4 +6,6 @@ export const business = {
   whatsappHref: "https://wa.me/593995354529?text=" + encodeURIComponent("Hola, BALAM. Me gustaría consultar sobre sus servicios y coordinar una cita."),
   mapHref: "https://maps.app.goo.gl/qzjbJVWXfA3bLzUaA",
   location: "Ficoa · Ambato, Ecuador",
+  address: "Av. Los Guaytambos 1667 y Frambuesas",
+  floor: "Segundo piso",
 } as const;

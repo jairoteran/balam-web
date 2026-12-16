@@ -9,7 +9,7 @@ export function BalamHome() {
  const {prepare}=useBalamBooking();
  return <main id="contenido-balam">
   <section className={s.hero} aria-labelledby="balam-title">
-   <div className={s.heroHeading}><p className={s.eyebrow}>Beauty & Aesthetics<br /> Ficoa, Ambato</p><h1 id="balam-title">Todo empieza<br /><em>por ti.</em></h1><div className={s.heroAside}><p>Maquillaje, mirada y cuidado personal. Un espacio para elegir cómo quieres sentirte.</p><button type="button" className={s.button} onClick={()=>prepare()}>Preparar mi cita</button></div></div>
+   <div className={s.heroHeading}><h1 id="balam-title">Todo empieza<br /><em>por ti.</em></h1><button type="button" className={s.button} onClick={()=>prepare()}>Preparar mi cita</button></div>
    <div className={s.heroGallery}><div><Picture name="face" alt="Inspiración de maquillaje profesional" priority /></div><div><Picture name="editorial" alt="Inspiración de cuidado y maquillaje en un estudio de belleza" priority /></div><div><Picture name="nails-red" alt="Inspiración de manicura roja" priority /></div></div>
    <div className={s.heroCaption}><span>Tu belleza. Tu esencia. Tu poder.</span><Link href="/servicios">Descubrir servicios y precios</Link><span>BALAM · Beauty Studio</span></div>
   </section>
