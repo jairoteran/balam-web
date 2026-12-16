@@ -1,0 +1,5 @@
+.flip { display:inline-block; perspective:1000px; }
+.word { display:inline-block; white-space:nowrap; transform-style:preserve-3d; }
+.character { display:inline-block; transform-origin:50% 80%; backface-visibility:hidden; animation:flip .7s cubic-bezier(.22,1,.36,1) var(--flip-delay,0s) both; }
+@keyframes flip { from { opacity:0; transform:rotateX(-65deg) translateY(.2em); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) { .character { animation:none; } }

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { BookingCatalog } from "@/lib/booking-config";
+import { AnimatedStepProgress, AnimatedBookingStep } from "./animated-booking";
 import { BookingCalendar, fullDate } from "./booking-calendar";
 import b from "./booking.module.css";
 import { PRIVACY_NOTICE_VERSION } from "@/lib/legal-version";
@@ -32,7 +33,7 @@ export function BookingDialog({ open, initialService, onDismiss }: { open: boole
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
   }}>
     {open && <div className={b.window}>
-      <header className={b.header}><div><p>BALAM Beauty & Aesthetics</p><h2 id="booking-dialog-title">Tu cita, a tu manera.</h2></div><button type="button" autoFocus disabled={busy} onClick={close}>Cerrar</button></header>
+      <header className={b.header}><div><p>BALAM Beauty & Aesthetics</p><h2 id="booking-dialog-title">Prepara tu cita.</h2></div><button type="button" autoFocus disabled={busy} onClick={close}>Cerrar</button></header>
       <BookingForm initialService={initialService} onBusy={setBusy} />
     </div>}
   </dialog>;
@@ -125,17 +126,10 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
   const names = ["Servicio", "Profesional", "Fecha y hora", "Tus datos"];
   const canContinue = !!catalog && !loading && (step === 0 ? !!chosen : step === 1 ? !!professional : !!date && !!time && !slotLoading && slots.includes(time));
   return <div className={b.layout}>
-    <aside className={b.aside}>
-      <div className={b.asidePhoto}><img src={"/" + ({ maquillaje: "noir", mirada: "mirada", unas: "detail", faciales: "skin", corporales: "body", novias: "bride", estetica: "aesthetic" }[chosen?.category || ""] || "campaign") + "-960.webp"} alt={"Imagen de inspiración de " + (chosen?.categoryName || "belleza BALAM")} width="960" height="1200" /><span>Imagen de inspiración</span></div>
-      <div className={b.asideCopy}><p>Un momento. Todo tuyo.</p><h3>{chosen?.name || "Empieza por lo que te hace sentir bien."}</h3>
-        {chosen && <><strong className={b.price}>{chosen.priceLabel}</strong><p>Precio de referencia · USD</p><dl><div><dt>Duración{catalog?.demo ? " de muestra" : ""}</dt><dd>{chosen.duration} min</dd></div>{professional && <div><dt>Profesional</dt><dd>{professional.name}</dd></div>}{date && <div><dt>Tu momento</dt><dd>{fullDate(date)}{time && ` · ${time}`}</dd></div>}</dl>{chosen.clinical && <p className={b.clinical}>Cita de valoración. El tratamiento y su presupuesto requieren evaluación profesional.</p>}</>}
-        {!chosen && <p>Elige tu servicio, profesional y el momento que prefieras.</p>}
-      </div>
-    </aside>
     <div className={b.formArea}>
-      <ol className={b.stepper} aria-label="Progreso de la reserva">{names.map((name, i) => <li key={name} data-active={i === step} data-done={i < step} aria-current={i === step ? "step" : undefined}><span>{String(i + 1).padStart(2, "0")}</span>{name}</li>)}</ol>
+      <AnimatedStepProgress names={names} active={step} complete={!!result} />
       <div className={b.content} ref={content}>
-        {chosen && step > 0 && step < 3 && !result && <div className={b.compactSummary}><strong>{chosen.name}</strong><span>{chosen.priceLabel} · {chosen.duration} min{catalog?.demo ? " de muestra" : ""}</span></div>}
+        {chosen && !result && <div className={b.compactSummary}><strong>{chosen.name}</strong><span>{chosen.priceLabel} · {chosen.duration} min{catalog?.demo ? " de muestra" : ""}</span></div>}
         {catalog?.demo && <p className={b.demo}>Modo de prueba · Profesionales, duraciones y horarios de muestra. No se guardan ni se confirman citas.</p>}
         {loading ? <p role="status">Preparando la agenda…</p> : result ? <div ref={success} className={b.success} role="status" tabIndex={-1}>
           <p>{result.demo ? "Recorrido completado" : "Te esperamos en BALAM"}</p><h3>{result.demo ? "Así de fácil será tu próxima cita." : "Tu cita está reservada."}</h3>
@@ -144,7 +138,7 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
           {result.id && <p>Referencia: {result.id}</p>}
           <button type="button" className={b.primary} onClick={() => { setResult(null); setServiceId(""); setProfessionalId(""); setDate(""); setTime(""); setCustomer({ name: "", phone: "", email: "" }); setPrivacyAcknowledged(false); setCategory(""); setSearch(""); setAvailability(null); requestId.current = ""; go(0); }}>{result.demo ? "Probar otra cita" : "Reservar otra cita"}</button>
         </div> : <>
-          <div key={step} className={b.step}>
+          <AnimatedBookingStep key={step} step={step} className={b.step}>
             <p className={b.stepLabel}>Paso {step + 1} de 4</p><h3 ref={title} tabIndex={-1}>{["¿Qué te gustaría reservar?", "Elige quién te acompaña.", "Encuentra tu momento.", "Revisa y completa tu cita."][step]}</h3>
             {step === 0 && <>
               <div className={b.filters}><label>Especialidad<select value={category} onChange={event => setCategory(event.target.value)}><option value="">Todas las especialidades</option>{categories.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label><label>Buscar servicio<input type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Por ejemplo, Soft gel" maxLength={100} /></label></div>
@@ -164,7 +158,7 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
               <div className={b.customerFields}><label>Nombre completo<input name="name" autoComplete="name" required minLength={2} maxLength={100} value={customer.name} onChange={event => setCustomer({ ...customer, name: event.target.value })} /></label><label>Teléfono<input name="phone" type="tel" autoComplete="tel" required pattern="[+0-9 ()\-]{7,20}" maxLength={20} value={customer.phone} onChange={event => setCustomer({ ...customer, phone: event.target.value })} /></label><label>Correo electrónico<input name="email" type="email" autoComplete="email" required maxLength={200} value={customer.email} onChange={event => setCustomer({ ...customer, email: event.target.value })} /></label></div>
               <label className={b.consent}><input type="checkbox" required checked={privacyAcknowledged} onChange={event => setPrivacyAcknowledged(event.target.checked)} />{catalog?.demo ? "Entiendo que es una prueba y que no se reservará una cita." : "He leído el aviso de privacidad y las condiciones de reserva, y solicito gestionar esta cita."}</label>
             </form>}
-          </div>
+          </AnimatedBookingStep>
         </>}
         {error && <p className={b.error} role="alert">{error}{!catalog && <button type="button" onClick={() => location.reload()}>Recargar la página</button>}</p>}
       </div>

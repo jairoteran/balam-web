@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ImageBackedVisual } from "./image-backed-visual";
 import e from "./experience.module.css";
 
 const moments = [
@@ -40,20 +41,13 @@ export function BalamExperience() {
 
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setTimeout(() => setActive(index => (index + 1) % moments.length), 6000);
+    const timer = window.setTimeout(() => setActive(index => (index + 1) % moments.length), 3500);
     return () => window.clearTimeout(timer);
   }, [active, rotating]);
 
   const moment = moments[active];
   return <section ref={section} id="experiencia" className={e.experience} aria-labelledby="experience-title" data-rotating={rotating}
     onFocusCapture={event => setFocused(!(event.target instanceof HTMLElement && event.target.dataset.rotationControl === "true"))} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
-    <div className={e.intro}><p>La experiencia BALAM</p><h2 id="experience-title">¿Cómo quieres<br /><em>sentirte hoy?</em></h2><p>Un rato para cuidarte.<br />Una forma de volver a ti.</p></div>
-    <div className={e.scene}>
-      <Link href={moment.href} className={e.photograph} aria-label={moment.service}>{moments.map((item, index) => <img key={item.image} src={`/${item.image}-960.webp`} srcSet={`/${item.image}-480.webp 480w, /${item.image}-960.webp 960w, /${item.image}-1600.webp 1600w`} sizes="(max-width:700px) 100vw, 60vw" width="960" height="1200" alt="" loading="lazy" data-active={active === index} />)}<span key={moment.word}>{moment.word}</span></Link>
-      <div className={e.story}><div className={e.choices} role="group" aria-label="Cómo quieres sentirte en BALAM" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>{moments.map((item,index) => <button key={item.feeling} type="button" aria-pressed={index === active} aria-controls="balam-feeling-story" onClick={() => setActive(index)}><span>0{index+1}</span>{item.feeling}</button>)}</div>
-        <div className={e.copy} id="balam-feeling-story" role="region" aria-live={rotating ? "off" : "polite"} aria-label="Tu momento BALAM"><div key={moment.title}><p className={e.counter}>Tu momento · 0{active+1}</p><h3>{moment.title}</h3><p>{moment.copy}</p><Link href={moment.href}>{moment.service}</Link></div></div>
-        <div className={e.controls}><p className={e.note}>Fotografías de inspiración.</p>{!reducedMotion && <button type="button" data-rotation-control="true" aria-controls="balam-feeling-story" onClick={() => setPlaying(value => !value)}>{playing ? "Pausar cambios" : "Reanudar cambios"}</button>}</div>
-      </div>
-    </div>
+    <div className={e.scene}><div className={e.story}><p className={e.label}>Tu momento BALAM</p><h2 id="experience-title">¿Cómo quieres<br /><em>sentirte hoy?</em></h2><div className={e.choices} role="group" aria-label="Cómo quieres sentirte en BALAM" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)}>{moments.map((item,index)=><button key={item.feeling} type="button" aria-pressed={index===active} aria-controls="balam-feeling-story" onClick={()=>setActive(index)}><span>0{index+1}</span>{item.feeling}</button>)}</div><div className={e.copy} id="balam-feeling-story" role="region" aria-live={rotating?"off":"polite"} aria-label="Tu momento BALAM"><div key={moment.title}><h3>{moment.title}</h3><p>{moment.copy}</p><Link href={moment.href}>{moment.service}</Link></div></div><div className={e.controls}><p>Fotografías de inspiración</p>{!reducedMotion&&<button type="button" data-rotation-control="true" aria-controls="balam-feeling-story" onClick={()=>setPlaying(value=>!value)}>{playing?"Pausar cambios":"Reanudar cambios"}</button>}</div></div><Link href={moment.href} className={e.photograph} aria-label={moment.service}><ImageBackedVisual image={moment.image} reducedMotion={reducedMotion}/><span key={moment.word}>{moment.word}</span></Link></div>
   </section>;
 }

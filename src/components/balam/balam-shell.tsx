@@ -2,21 +2,12 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import Script from "next/script";
+import { RevealMotion } from "./reveal-motion";
 import { usePathname } from "next/navigation";
 import { BookingDialog } from "./booking-dialog";
 import { SiteHeader, PageNavigation } from "./site-navigation";
 import { SiteFooter } from "./site-footer";
 import s from "./balam.module.css";
-
-declare global {
-  interface Window {
-    balamExperience?: {
-      mount(root: HTMLElement): Promise<unknown>;
-      unmount(root: HTMLElement): void;
-    };
-  }
-}
 
 const BookingContext = createContext<{
   prepare(service?: string): void;
@@ -68,14 +59,7 @@ export function BalamShell({ children }: { children: React.ReactNode }) {
 
         <BookingDialog key={bookingRevision} open={bookingOpen} initialService={service} onDismiss={() => setBookingOpen(false)} />
 
-        <Script
-          src="/experience.js"
-          type="module"
-          strategy="afterInteractive"
-          onReady={() => {
-            window.dispatchEvent(new Event("balam:motion-ready"));
-          }}
-        />
+        <RevealMotion />
       </div>
     </BookingContext.Provider>
   );

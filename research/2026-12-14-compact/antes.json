@@ -1,0 +1,53 @@
+[
+  {
+    "route": "/",
+    "width": 1920,
+    "height": 3343,
+    "experienceWidth": 1440,
+    "experienceHeight": 1176
+  },
+  {
+    "route": "/servicios",
+    "width": 1920,
+    "height": 2219
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 1920,
+    "height": 4610
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "height": 3225,
+    "experienceWidth": 1425,
+    "experienceHeight": 1066.8125
+  },
+  {
+    "route": "/servicios",
+    "width": 1440,
+    "height": 2211
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 1440,
+    "height": 4660
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "height": 5022,
+    "experienceWidth": 375,
+    "experienceHeight": 1408.671875
+  },
+  {
+    "route": "/servicios",
+    "width": 390,
+    "height": 2658
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 390,
+    "height": 8129
+  }
+]

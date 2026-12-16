@@ -8,7 +8,6 @@ import n from "./site-navigation.module.css";
 
 const destinations = [
   { href: "/", label: "Inicio" },
-  { href: "/#experiencia", label: "Experiencia" },
   { href: "/servicios", label: "Servicios" },
   { href: "/novias", label: "Novias" },
   { href: "/contacto", label: "Contacto" },
@@ -38,7 +37,10 @@ export function SiteHeader({ onBook }: { onBook(): void }) {
   return <header ref={header} className={n.header} data-light={false}>
     <Link className={n.brand} href="/" aria-label="BALAM, inicio"><img src="/wordmark.png" alt="BALAM Beauty & Aesthetics" width="496" height="142" /></Link>
     <nav className={n.primary} aria-label="Navegación principal">
-      {destinations.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href || (item.href === "/servicios" && pathname.startsWith("/servicios/")) ? "page" : undefined}>{item.label}</Link>)}
+      {destinations.map(item => {
+        const selected = pathname === item.href || (item.href === "/servicios" && pathname.startsWith("/servicios/"));
+        return <Link key={item.href} href={item.href} aria-current={selected ? "page" : undefined}>{item.label}</Link>;
+      })}
     </nav>
     <button className={n.book} type="button" onClick={onBook}>Reservar mi cita</button>
   </header>;

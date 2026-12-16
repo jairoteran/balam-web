@@ -1,0 +1,110 @@
+[
+  {
+    "route": "/",
+    "width": 1920,
+    "height": 2718,
+    "scene": 1905,
+    "universe": 1905,
+    "experienceHeight": 746.59375
+  },
+  {
+    "route": "/servicios",
+    "width": 1920,
+    "height": 1457
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 1920,
+    "height": 1498
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "height": 2709,
+    "scene": 1425,
+    "universe": 1425,
+    "experienceHeight": 746.59375
+  },
+  {
+    "route": "/servicios",
+    "width": 1440,
+    "height": 1457
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 1440,
+    "height": 1498
+  },
+  {
+    "route": "/",
+    "width": 1024,
+    "height": 2887,
+    "scene": 1009,
+    "universe": 1009,
+    "experienceHeight": 730.046875
+  },
+  {
+    "route": "/servicios",
+    "width": 1024,
+    "height": 1933
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 1024,
+    "height": 1686
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "height": 2841,
+    "scene": 753,
+    "universe": 753,
+    "experienceHeight": 768.59375
+  },
+  {
+    "route": "/servicios",
+    "width": 768,
+    "height": 1998
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 768,
+    "height": 1751
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "height": 4493,
+    "scene": 375,
+    "universe": 375,
+    "experienceHeight": 992.84375
+  },
+  {
+    "route": "/servicios",
+    "width": 390,
+    "height": 2386
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 390,
+    "height": 2587
+  },
+  {
+    "route": "/",
+    "width": 320,
+    "height": 4573,
+    "scene": 305,
+    "universe": 305,
+    "experienceHeight": 1031.34375
+  },
+  {
+    "route": "/servicios",
+    "width": 320,
+    "height": 2423
+  },
+  {
+    "route": "/servicios/unas",
+    "width": 320,
+    "height": 2644
+  }
+]

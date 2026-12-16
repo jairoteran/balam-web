@@ -1,194 +1,25 @@
 "use client";
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import s from "./balam.module.css";
 import { BalamExperience } from "./experience";
-function BalamPicture({
-  name,
-  alt,
-  sizes,
-  priority = false,
-}: {
-  name: string;
-  alt: string;
-  sizes: string;
-  priority?: boolean;
-}) {
-  return (
-    <img
-      src={"/" + name + "-960.webp"}
-      srcSet={
-        "/" +
-        name +
-        "-480.webp 480w, /" +
-        name +
-        "-960.webp 960w, /" +
-        name +
-        "-1600.webp 1600w"
-      }
-      sizes={sizes}
-      alt={alt}
-      width="1600"
-      height="2000"
-      loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
-      data-source="stand-in"
-      data-subject={name}
-    />
-  );
-}
-
-function BalamPageContent({ children }: { children: React.ReactNode }) {
-  const root = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const element = root.current;
-    const mount = () => {
-      if (element) void window.balamExperience?.mount(element);
-    };
-    mount();
-    window.addEventListener("balam:motion-ready", mount);
-    return () => {
-      window.removeEventListener("balam:motion-ready", mount);
-      if (element) window.balamExperience?.unmount(element);
-    };
-  }, []);
-  return (
-    <main id="contenido-balam" ref={root}>
-      {children}
-    </main>
-  );
-}
+import { categories } from "./services";
+import { useBalamBooking } from "./balam-shell";
+import s from "./balam.module.css";
+function Picture({ name,alt,priority=false }: { name:string;alt:string;priority?:boolean }) { return <img src={`/${name}-960.webp`} srcSet={`/${name}-480.webp 480w, /${name}-960.webp 960w, /${name}-1600.webp 1600w`} sizes="(max-width:700px) 100vw, 50vw" alt={alt} width="960" height="1200" loading={priority ? "eager":"lazy"} fetchPriority={priority ? "high":"auto"} decoding="async" />; }
 export function BalamHome() {
-  return (
-    <BalamPageContent>
-      <section
-        id="inicio"
-        className={s.hero}
-        data-enter
-        aria-labelledby="balam-title"
-      >
-        <div className={s.heroPhoto}>
-          <BalamPicture
-            name="campaign"
-            alt="Retrato de belleza con maquillaje intenso y labios rojos"
-            sizes="(max-aspect-ratio: 1/1) 70vh, 65vw"
-            priority
-          />
-        </div>
-        <div className={s.wrap + " " + s.heroInner}>
-          <div className={s.heroCopy}>
-            <p className={s.eyebrow}>
-              Beauty & Aesthetics <span /> Ficoa, Ambato
-            </p>
-            <h1 id="balam-title">
-              <span>Tu esencia.</span>
-              <em>Tu poder.</em>
-            </h1>
-            <div className={s.heroAction}>
-              <p>
-                Maquillaje, mirada y cuidado personal.
-                <br />
-                Belleza que se expresa a tu manera.
-              </p>
-              <Link className={s.button} href="/servicios">
-                Ver servicios
-              </Link>
-            </div>
-          </div>
-          <div className={s.heroFoot}>
-            <span>Tu belleza. Tu esencia. Tu poder.</span>
-            <Link href="/#experiencia">
-              Descubre la experiencia
-            </Link>
-            <span>Maquillaje desde $25</span>
-          </div>
-        </div>
-        <img
-          className={s.heroMark}
-          src="/mark.png"
-          alt=""
-          width="100"
-          height="160"
-          aria-hidden="true"
-        />
-      </section>
-      <BalamExperience />
-      <section
-        className={s.universe}
-        aria-labelledby="universe-title"
-        data-moment="word-highlight"
-      >
-        <div className={s.universeHeading}>
-          <p className={s.eyebrow}>El universo BALAM</p>
-          <h2 id="universe-title" className="mo-wh__text">
-            Tu momento. <em>Tus reglas.</em>
-          </h2>
-          <p>
-            Belleza que se vive.
-            <br />
-            Elige por dónde empezar.
-          </p>
-        </div>
-        <div className={s.universeDoors}>
-          {[
-            {
-              href: "/servicios",
-              image: "noir",
-              title: "Belleza",
-              label: "Servicios y precios",
-              detail: "Maquillaje, mirada, piel y mucho más.",
-              action: "Explorar servicios",
-              alt: "Inspiración de maquillaje con labios rojos",
-            },
-            {
-              href: "/novias",
-              image: "bride",
-              title: "Novias",
-              label: "Tu gran día",
-              detail: "Cada emoción. Cada detalle. Tú.",
-              action: "Descubrir novias",
-              alt: "Inspiración de maquillaje de novia",
-            },
-            {
-              href: "/contacto",
-              image: "beauty",
-              title: "Tu cita",
-              label: "Contacto y ubicación",
-              detail: "Encuéntranos en Ficoa, Ambato.",
-              action: "Contactar con BALAM",
-              alt: "Retrato de belleza con maquillaje expresivo",
-            },
-          ].map((item, index) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={s.universeDoor}
-              aria-label={item.action}
-            >
-              <BalamPicture
-                name={item.image}
-                alt={item.alt}
-                sizes="(max-width: 700px) 100vw, 65vw"
-              />
-              <div className={s.doorTop}>
-                <span>0{index + 1}</span>
-                <span>{item.label}</span>
-              </div>
-              <div className={s.doorWords}>
-                <h3>{item.title}</h3>
-                <div className={s.doorDetail}>
-                  <p>{item.detail}</p>
-                  <span>
-                    {item.action}
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </BalamPageContent>
-  );
+ const {prepare}=useBalamBooking();
+ return <main id="contenido-balam">
+  <section className={s.hero} aria-labelledby="balam-title">
+   <div className={s.heroHeading}><p className={s.eyebrow}>Beauty & Aesthetics<br /> Ficoa, Ambato</p><h1 id="balam-title">Todo empieza<br /><em>por ti.</em></h1><div className={s.heroAside}><p>Maquillaje, mirada y cuidado personal. Un espacio para elegir cómo quieres sentirte.</p><button type="button" className={s.button} onClick={()=>prepare()}>Preparar mi cita</button></div></div>
+   <div className={s.heroGallery}><div><Picture name="face" alt="Inspiración de maquillaje profesional" priority /></div><div><Picture name="editorial" alt="Inspiración de cuidado y maquillaje en un estudio de belleza" priority /></div><div><Picture name="nails-red" alt="Inspiración de manicura roja" priority /></div></div>
+   <div className={s.heroCaption}><span>Tu belleza. Tu esencia. Tu poder.</span><Link href="/servicios">Descubrir servicios y precios</Link><span>BALAM · Beauty Studio</span></div>
+  </section>
+  <section className={s.edition} aria-labelledby="edition-title"><div className={s.sectionTitle} data-reveal><div><p className={s.eyebrow}>La carta de belleza</p><h2 id="edition-title">Un detalle. <em>Todo cambia.</em></h2></div><Link className={s.outline} href="/servicios">Ver todos los servicios</Link></div><div className={s.editorialCards}>{[
+   {href:"/servicios/maquillaje",image:"campaign",name:"Maquillaje",copy:"Natural, glam o con toda tu actitud.",price:"Desde $25"},
+   {href:"/servicios/unas",image:"nails-care",name:"Manos & pies",copy:"Tu próximo color favorito empieza aquí.",price:"Ver opciones y precios"},
+   {href:"/servicios/mirada",image:"lashes",name:"La mirada",copy:"Cejas y pestañas que acompañan tus facciones.",price:"Ver opciones y precios"},
+  ].map((item,index)=><Link href={item.href} key={item.href} className={s.editorialCard} data-reveal><div><Picture name={item.image} alt={`Inspiración de ${item.name.toLocaleLowerCase("es")}`} /><span>0{index+1}</span></div><h3>{item.name}</h3><p>{item.copy}</p><span className={s.cardLink}>{item.price}</span></Link>)}</div><nav className={s.categoryLinks} aria-label="Todas las especialidades">{categories.filter(c=>!['maquillaje','unas','mirada'].includes(c.id)).map(c=><Link href={`/servicios/${c.id}`} key={c.id}>{c.name}</Link>)}</nav></section>
+  <BalamExperience />
+  <section className={s.bridalFeature} aria-labelledby="home-bridal-title"><div className={s.bridalPhoto} data-reveal><Picture name="bride" alt="Inspiración de maquillaje de novia" /></div><div className={s.bridalCopy} data-reveal><p className={s.eyebrow}>Novias BALAM</p><h2 id="home-bridal-title">Un sí.<br /><em>Muy tuyo.</em></h2><p>Tu vestido, tus emociones y un maquillaje que se sienta contigo. Descubre las opciones para tu gran día.</p><Link className={s.button} href="/novias">Descubrir novias</Link></div></section>
+ </main>;
 }
-export { BalamBridal, BalamServiceCategory, BalamServices, BalamContact } from "./interior-pages";
+export { BalamBridal,BalamServices,BalamServiceCategory,BalamContact } from "./interior-pages";
