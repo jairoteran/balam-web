@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     template: "%s | BALAM Beauty & Aesthetics",
   },
   description:
-    "Maquillaje, novias, cejas, pestañas y cuidado personal en Ficoa, Ambato. Conoce la experiencia BALAM y encuentra tu servicio.",
+    "Medicina estética para mujeres y hombres, cosmetología facial y cuidado corporal en Ficoa, Ambato. Descubre también cejas, pestañas, novias y maquillaje.",
   icons: { icon: "/mark.png", apple: "/mark.png" },
   openGraph: {
     title: "BALAM · Tu belleza. Tu esencia. Tu poder.",
     description: "Beauty & Aesthetics · Ficoa, Ambato",
     images: [
-      { url: "/beauty-960.webp", alt: "Inspiración de belleza BALAM" },
+      { url: "/aesthetic-man-960.webp", alt: "Inspiración de belleza BALAM" },
     ],
     locale: "es_EC",
     type: "website",

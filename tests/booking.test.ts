@@ -4,16 +4,21 @@ import { getBookingCatalog, bookingReady } from "../src/lib/booking-config";
 import { calendarCells, overlaps, selectableDate, shiftDate, slotsFor, validDate } from "../src/lib/booking-schedule";
 const catalog = getBookingCatalog();
 const schedule = catalog.schedule;
-test("demo catalogue preserves 67 unique services and has compatible sample professionals", () => {
+test("demo catalogue offers 57 active services, starting with aesthetics and excluding nails", () => {
   assert.equal(catalog.demo, true); assert.equal(bookingReady(), false);
-  assert.equal(catalog.services.length, 67);
-  assert.equal(new Set(catalog.services.map(s => s.id)).size, 67);
+  assert.equal(catalog.services.length, 57);
+  assert.equal(new Set(catalog.services.map(s => s.id)).size, 57);
+  assert.equal(catalog.services[0].category, "estetica");
+  assert.equal(catalog.services.at(-1)?.category, "maquillaje");
+  assert.ok(catalog.services.every(service => service.category !== "unas"));
+  assert.ok(catalog.professionals.every(professional => professional.id !== "demo-unas"));
   for (const service of catalog.services) {
     assert.ok(Number.isInteger(service.duration) && service.duration > 0);
     assert.ok(catalog.professionals.some(p => p.categories.includes(service.category)));
   }
-  assert.equal(catalog.services.find(s => s.name === "Soft gel")?.priceLabel, "$25");
-  assert.equal(catalog.services.find(s => s.name === "Poligel")?.priceLabel, "$25");
+  assert.equal(catalog.services.find(s => s.name === "Limpieza facial profunda")?.priceLabel, "Desde $40");
+  assert.equal(catalog.services.find(s => s.name === "Efectos de pestañas en tendencia")?.priceLabel, "Desde $40–$60");
+  assert.ok(catalog.services.every(service => service.priceLabel.startsWith("Desde $")));
 });
 test("calendar validates real dates, leap years and booking horizon", () => {
   assert.equal(validDate("2026-02-29"), false); assert.equal(validDate("2028-02-29"), true);

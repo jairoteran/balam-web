@@ -41,7 +41,7 @@ export function today() {
 export function getBookingCatalog(): BookingCatalog {
   const demo = !bookingReady();
   return { demo, today: today(), schedule: demo ? { open: 10, close: 19, days: [1, 2, 3, 4, 5, 6], interval: 30, horizon: 90 } : settings.schedule,
-    professionals: demo ? demoProfessionals : settings.professionals,
+    professionals: (demo ? demoProfessionals : settings.professionals).filter(professional => professional.categories.some(id => categories.some(category => category.id === id))),
     services: serviceDefinitions.map(service => ({ ...service, duration: demo ? demoDurations[service.category] : settings.durations[service.id] })),
   };
 }

@@ -164,3 +164,10 @@ export function getServiceDescription(name: string): ServiceDescription {
   if (!description) throw new Error(`Missing service description: ${name}`);
   return description;
 }
+
+/** Brief catalogue copy; the complete explanation stays in the detail panel. */
+export function getServiceTeaser(name: string): string {
+  const summary = getServiceDescription(name).summary;
+  const sentence = summary.match(/^.*?[.!?](?:\s|$)/u)?.[0].trim() || summary;
+  return sentence.length <= 150 ? sentence : sentence.slice(0,147).replace(/\s+\S*$/, "") + "…";
+}

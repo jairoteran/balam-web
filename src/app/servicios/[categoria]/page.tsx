@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) notFound();
   return {
     title: category.name,
-    description: `${category.intro} Consulta los servicios y precios de BALAM en Ficoa, Ambato.`,
+    description: `${category.intro} Conoce los servicios de BALAM en Ficoa, Ambato.`,
   };
 }
 export default async function CategoryPage({ params }: Props) {

@@ -24,8 +24,8 @@ export const serviceVisuals: Record<string, { image: string; alt: string; featur
   maquillaje: { image: "noir", alt: "Inspiración de maquillaje con labios rojos", featured: "Maquillaje natural" },
   mirada: { image: "mirada", alt: "Inspiración de una mirada definida y cejas cuidadas", featured: "Lifting de pestañas" },
   unas: { image: "detail", alt: "Aplicación de esmalte rojo en una manicura", featured: "Manicura semipermanente" },
-  faciales: { image: "skin", alt: "Inspiración de un tratamiento facial con mascarilla", featured: "Limpieza facial profunda" },
-  corporales: { image: "body", alt: "Inspiración de un masaje profesional de espalda", featured: "Masaje de espalda" },
+  faciales: { image: "facial-cream", alt: "Fotografía de referencia de aplicación de crema facial", featured: "Limpieza facial profunda" },
+  corporales: { image: "body-cream", alt: "Fotografía de referencia de cuidado corporal con crema", featured: "Masaje de espalda" },
   novias: { image: "bride", alt: "Inspiración de maquillaje para novia", featured: "Maquillaje de novia" },
-  estetica: { image: "aesthetic", alt: "Inspiración de cuidado facial por un profesional con guantes" },
+  estetica: { image: "aesthetic-man", alt: "Fotografía de referencia de cuidado estético masculino" },
 };

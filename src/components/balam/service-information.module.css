@@ -2,3 +2,5 @@
 @keyframes drawerIn { from { transform:translateX(100%); } to { transform:translateX(0); } }@keyframes drawerOut { to { transform:translateX(100%); opacity:.5; } }
 @media(max-width:600px) { .dialog { width:100%; }.header { padding:14px 22px; }.visual { height:230px; }.heroTitle { padding:24px 22px 0; }.dialog .heroTitle h2 { font-size:44px; }.article { padding:24px 22px 30px; }.care { grid-template-columns:1fr; gap:24px; padding:20px; }.footer { padding:16px 22px; gap:16px; }.priceBlock .price { font-size:30px; }.dialog .footer button { font-size:10px; padding-inline:16px; max-width:56%; }.priceBlock > span { font-size:8px; } }
 @media(prefers-reduced-motion:reduce) { .dialog[open],.dialog[data-closing="true"] { animation:none; }.dialog::backdrop { backdrop-filter:none; } }
+.reserveNote { color:var(--balam-muted); font-size:11px; max-width:26ch; line-height:1.7; }
+@media(max-width:600px) { .reserveNote { font-size:10px; max-width:19ch; } }

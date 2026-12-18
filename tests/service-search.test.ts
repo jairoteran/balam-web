@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { categories } from "../src/components/balam/services";
+import { allCategories, categories } from "../src/components/balam/services";
 import { matchesService, normalizeSearch } from "../src/components/balam/service-search";
-const find = (name: string) => categories.flatMap(group => group.services.map(service => ({ service, category: group.id }))).find(item => item.service.name === name)!;
+const find = (name: string) => allCategories.flatMap(group => group.services.map(service => ({ service, category: group.id }))).find(item => item.service.name === name)!;
 test("search handles accents, common material spellings and word order", () => {
   assert.equal(normalizeSearch("  UÑAS, Polygel  "), "unas poligel");
   for (const [name, queries] of [
@@ -24,6 +24,6 @@ test("brow search does not include lash services or vice versa", () => {
 });
 test("empty query includes the complete catalogue; unknown query includes none", () => {
   const all = categories.flatMap(group => group.services.map(service => ({ service, group })));
-  assert.equal(all.filter(item => matchesService(item.service, item.group.id, "")).length, 67);
+  assert.equal(all.filter(item => matchesService(item.service, item.group.id, "")).length, 57);
   assert.equal(all.filter(item => matchesService(item.service, item.group.id, "zzzinexistente")).length, 0);
 });

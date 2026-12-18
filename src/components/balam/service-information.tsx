@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getServiceDescription } from "./service-descriptions";
-import { priceLabel, type BalamService } from "./services";
+import { type BalamService } from "./services";
 import m from "./service-information.module.css";
 
 type Props = {
@@ -115,10 +115,7 @@ export function ServiceInformation({ service, categoryName, image, onDismiss, on
             </div>
           </div>
           <footer className={m.footer}>
-            <div className={m.priceBlock}>
-              <span>Precio de referencia · USD</span>
-              <strong className={m.price}>{priceLabel(service)}</strong>
-            </div>
+            <p className={m.reserveNote}>Conoce el precio al revisar tu reserva.</p>
             <button type="button" onClick={() => close(true)}>Consultar disponibilidad</button>
           </footer>
         </div>

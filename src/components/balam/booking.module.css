@@ -9,3 +9,6 @@
 /* Keep the whole month compact; later time slots scroll within their own list. */
 .monthNav { display:grid; grid-template-columns:auto 1fr auto; gap:10px; }.monthNav > span { width:auto; order:0; font-size:13px; }.dialog .calendar td button { aspect-ratio:auto; height:44px; min-height:44px; }.timeGrid { max-height:280px; overflow-y:auto; padding:3px; scrollbar-width:thin; }
 @media(max-width:600px) { .monthNav { display:flex; }.monthNav > span { width:100%; order:-1; }.dialog .calendar td button { height:36px; min-height:36px; }.timeGrid { max-height:none; overflow:visible; padding:0; } }
+.reviewPrice { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; align-self:stretch; border-top:1px solid var(--balam-line); padding-top:16px; margin-top:6px; }
+.reviewPrice > span { font-size:10px; color:var(--balam-muted); }
+.review .reviewPrice > strong { font:500 32px/1.1 var(--font-text); letter-spacing:-.04em; }

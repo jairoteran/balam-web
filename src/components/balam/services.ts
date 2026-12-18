@@ -4,7 +4,7 @@ export type BalamService = {
   from?: boolean;
   range?: number;
 };
-export const categories: {
+export const allCategories: {
   id: string;
   name: string;
   intro: string;
@@ -135,5 +135,8 @@ export const categories: {
     ],
   },
 ];
+// Keep inactive services for future reactivation, outside the public catalogue and agenda.
+const categoryOrder = ["estetica", "faciales", "corporales", "mirada", "novias", "maquillaje"];
+export const categories = categoryOrder.map(id => allCategories.find(category => category.id === id)!);
 export const priceLabel = (s: BalamService) =>
-  `${s.from ? "Desde " : ""}$${s.price.toLocaleString("en-US")}${s.range ? `–$${s.range}` : ""}`;
+  `Desde $${s.price.toLocaleString("en-US")}${s.range ? `–$${s.range}` : ""}`;
