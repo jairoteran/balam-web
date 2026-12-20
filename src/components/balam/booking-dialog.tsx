@@ -17,7 +17,26 @@ export function BookingDialog({ open, initialService, onDismiss }: { open: boole
     const root = document.documentElement;
     const previous = root.style.overflow;
     root.style.overflow = "hidden"; element.showModal();
-    return () => { if (timeout.current !== null) clearTimeout(timeout.current); timeout.current = null; element.close(); root.style.overflow = previous; };
+    const viewport = window.visualViewport;
+    let frame = 0;
+    const position = () => {
+      const height = viewport?.height || innerHeight;
+      element.style.setProperty("--booking-viewport-height", `${height}px`);
+      element.style.setProperty("--booking-offset-top", `${viewport?.offsetTop || 0}px`);
+      element.dataset.compact = String(height < 500);
+    };
+    const resize = () => {
+      position(); cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const field = document.activeElement;
+        if (field instanceof HTMLInputElement && element.contains(field)) field.scrollIntoView({ block: "nearest", inline: "nearest" });
+      });
+    };
+    position(); viewport?.addEventListener("resize", resize); viewport?.addEventListener("scroll", position); window.addEventListener("resize", resize);
+    return () => {
+      cancelAnimationFrame(frame); viewport?.removeEventListener("resize", resize); viewport?.removeEventListener("scroll", position); window.removeEventListener("resize", resize);
+      if (timeout.current !== null) clearTimeout(timeout.current); timeout.current = null; element.close(); root.style.overflow = previous;
+    };
   }, [open]);
   function close() {
     if (busy || timeout.current !== null) return;
@@ -46,6 +65,7 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
   const [professionalId, setProfessionalId] = useState("");
   const [category, setCategory] = useState("");
   const [search, setSearch] = useState("");
+  const [website, setWebsite] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [availability, setAvailability] = useState<{ key: string; slots: string[]; error?: string } | null>(null);
@@ -106,12 +126,13 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
   }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (website) { setError("No pudimos validar el formulario. Vuelve a intentarlo."); return; }
     if (!catalog || !chosen || !professional || !date || !time || !privacyAcknowledged || saving) return;
     if (catalog.demo) { setResult({ demo: true }); content.current?.scrollTo({ top: 0 }); return; }
     setSaving(true); onBusy(true); setError("");
     requestId.current ||= crypto.randomUUID();
     try {
-      const response = await fetch("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestId: requestId.current, serviceId, professionalId, date, time, ...customer, privacyAcknowledged, privacyNoticeVersion: PRIVACY_NOTICE_VERSION }) });
+      const response = await fetch("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestId: requestId.current, serviceId, professionalId, date, time, ...customer, website, privacyAcknowledged, privacyNoticeVersion: PRIVACY_NOTICE_VERSION }) });
       const data = await response.json();
       if (!response.ok) {
         if (response.status === 409) { setTime(""); setRetry(value => value + 1); requestId.current = ""; go(2); }
@@ -135,7 +156,7 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
           <p>{result.demo ? "Recorrido completado" : "Te esperamos en BALAM"}</p><h3>{result.demo ? "Así de fácil será tu próxima cita." : "Tu cita está reservada."}</h3>
           <p>{chosen?.name}<br />{date && fullDate(date)} · {time}<br />{professional?.name}</p>
           <p>{result.demo ? "Esto es una demostración. No se ha reservado un horario ni enviado tus datos." : result.emailSent ? "Enviamos los detalles a tu correo electrónico." : "Tu cita está guardada. El correo no pudo enviarse; conserva la referencia y los detalles."}</p>
-          {result.id && <p>Referencia: {result.id}</p>}
+          {result.id && <p>Referencia: {result.id}</p>}<p><a href="/gracias">Información para tu visita</a></p>
           <button type="button" className={b.primary} onClick={() => { setResult(null); setServiceId(""); setProfessionalId(""); setDate(""); setTime(""); setCustomer({ name: "", phone: "", email: "" }); setPrivacyAcknowledged(false); setCategory(""); setSearch(""); setAvailability(null); requestId.current = ""; go(0); }}>{result.demo ? "Probar otra cita" : "Reservar otra cita"}</button>
         </div> : <>
           <AnimatedBookingStep key={step} step={step} className={b.step}>
@@ -152,10 +173,11 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
               </div>
             </div>}
             {step === 3 && <form id="balam-booking-form" onSubmit={submit}>
+              <div className={b.botTrap} aria-hidden="true"><label>Deja este campo vacío<input name="website" autoComplete="off" tabIndex={-1} value={website} onChange={event => setWebsite(event.target.value)} /></label></div>
               <div className={b.review}><strong>{chosen?.name}</strong><span>{professional?.name}</span><span>{date && fullDate(date)} · {time}</span><span>{chosen?.duration} min{catalog?.demo ? " de muestra" : ""}</span><div className={b.reviewPrice}><span>Precio de referencia · USD</span><strong>{chosen?.priceLabel}</strong></div>{chosen?.name === "Hilos tensores para reposición facial" && <span>Referencia por unidad: $35 por hilo. Confirma la cantidad y el presupuesto con BALAM.</span>}{chosen?.name === "Hilos para redensificación cutánea" && <span>Referencia por unidad: $18 por hilo. Confirma la cantidad y el presupuesto con BALAM.</span>}<button type="button" onClick={() => go(2)}>Cambiar fecha y hora</button></div>
               {catalog?.demo && <p className={b.muted}>Usa datos ficticios para probar este paso. No se enviarán al servidor.</p>}
               <p className={b.privacyInfo}>Usaremos tus datos para gestionar la cita que solicitas. No se utilizan para campañas publicitarias. <a href="/privacidad" target="_blank" rel="noopener noreferrer">Consulta el aviso de privacidad</a> y las <a href="/condiciones" target="_blank" rel="noopener noreferrer">condiciones de reserva</a>. No incluyas información clínica en este formulario.</p>
-              <div className={b.customerFields}><label>Nombre completo<input name="name" autoComplete="name" required minLength={2} maxLength={100} value={customer.name} onChange={event => setCustomer({ ...customer, name: event.target.value })} /></label><label>Teléfono<input name="phone" type="tel" autoComplete="tel" required pattern="[+0-9 ()\-]{7,20}" maxLength={20} value={customer.phone} onChange={event => setCustomer({ ...customer, phone: event.target.value })} /></label><label>Correo electrónico<input name="email" type="email" autoComplete="email" required maxLength={200} value={customer.email} onChange={event => setCustomer({ ...customer, email: event.target.value })} /></label></div>
+              <div className={b.customerFields}><label>Nombre completo<input name="name" autoComplete="name" required minLength={2} maxLength={100} value={customer.name} onChange={event => setCustomer({ ...customer, name: event.target.value })} /></label><label>Teléfono<input name="phone" type="tel" autoComplete="tel" required pattern={String.raw`(?=(?:\D*\d){7})[+\d\s\(\)\-]{7,20}`} maxLength={20} value={customer.phone} onChange={event => setCustomer({ ...customer, phone: event.target.value })} /></label><label>Correo electrónico<input name="email" type="email" autoComplete="email" required maxLength={200} value={customer.email} onChange={event => setCustomer({ ...customer, email: event.target.value })} /></label></div>
               <label className={b.consent}><input type="checkbox" required checked={privacyAcknowledged} onChange={event => setPrivacyAcknowledged(event.target.checked)} />{catalog?.demo ? "Entiendo que es una prueba y que no se reservará una cita." : "He leído el aviso de privacidad y las condiciones de reserva, y solicito gestionar esta cita."}</label>
             </form>}
           </AnimatedBookingStep>

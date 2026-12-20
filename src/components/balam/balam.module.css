@@ -30,13 +30,16 @@
  .heroCaption { flex:none; margin:0 auto; min-height:49px; }
 }
 
-/* Bordeaux leads the introduction; beige keeps the service content light. */
-.hero { background:var(--balam-bordeaux); color:var(--balam-on-bordeaux); }
-.heroHeading .eyebrow { color:var(--balam-wine-muted); }
-.hero .heroHeading .button { background:var(--balam-on-bordeaux); color:var(--balam-bordeaux) !important; border-color:var(--balam-on-bordeaux); }
-.hero .heroHeading .button:hover { background:var(--balam-blush); border-color:var(--balam-blush); }
-.heroCaption { border-bottom-color:#f5f0e83b; }
-.hero :is(a,button):focus-visible { outline-color:var(--balam-on-bordeaux); }
+/* Light beige introduction with bordeaux typography and primary action. */
+.hero { background:var(--balam-bg); color:var(--balam-bordeaux); }
+.heroHeading .eyebrow { color:var(--balam-muted); }
+.hero .heroHeading .button { background:var(--balam-bordeaux); color:var(--balam-on-bordeaux) !important; border-color:var(--balam-bordeaux); }
+.hero .heroHeading .button:hover { background:var(--balam-hover); border-color:var(--balam-hover); }
+.heroCaption { border-bottom-color:var(--balam-line); }
+.hero :is(a,button):focus-visible { outline-color:var(--balam-bordeaux); }
 .sectionTitle h2,.editorialCard h3,.bridalCopy h2 { color:var(--balam-bordeaux); }
 .cardLink { color:var(--balam-bordeaux); }
 .categoryLinks a { border-color:#571d2b55; color:var(--balam-bordeaux); }
+
+@media(min-width:701px) and (max-height:600px) { .hero { height:auto; min-height:0; }.heroHeading h1 { font-size:clamp(54px,8vw,90px); } }
+@media(max-width:700px),(max-height:600px) { .page :is(input:not([type="checkbox"]),select,textarea) { font-size:16px; }.page button { min-height:44px; } }

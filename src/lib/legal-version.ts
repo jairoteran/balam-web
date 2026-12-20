@@ -1,1 +1,1 @@
-export const PRIVACY_NOTICE_VERSION = "2026-12-13";
+export const PRIVACY_NOTICE_VERSION = "v2-analytics-consent";

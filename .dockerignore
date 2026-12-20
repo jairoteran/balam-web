@@ -1,0 +1,15 @@
+.git
+.github
+.next
+.taste-skill
+node_modules
+.env
+.env.*
+*.log
+*.tsbuildinfo
+backups
+research
+legal
+tests
+README.md
+docs

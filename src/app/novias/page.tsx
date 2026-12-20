@@ -1,11 +1,4 @@
-import type { Metadata } from "next";
 import { BalamBridal } from "@/components/balam/balam-home";
-
-export const metadata: Metadata = {
-  title: "Novias",
-  description:
-    "Maquillaje de novia, prueba de maquillaje y opciones de peinado en BALAM, Ficoa, Ambato. Conoce los servicios para tu gran día.",
-};
-export default function BridalPage() {
-  return <BalamBridal />;
-}
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("Novias", "Maquillaje de novia, prueba y opciones de peinado para tu gran día en BALAM Beauty & Aesthetics, Ficoa, Ambato.", "/novias");
+export default function Page() { return <BalamBridal />; }

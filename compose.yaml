@@ -1,0 +1,120 @@
+name: balam
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: balam
+      POSTGRES_USER: balam
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD in .env}
+      APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:?Define APP_DATABASE_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sh:/docker-entrypoint-initdb.d/10-balam-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U balam -d balam"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [database]
+    shm_size: 128mb
+    mem_limit: 768m
+    logging: *logging
+
+  migrate:
+    image: balam-migrate:${APP_VERSION:-local}
+    build:
+      context: .
+      target: migration
+    environment:
+      DATABASE_URL: postgresql://balam:${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD in .env}@db:5432/balam?schema=public&connection_limit=5&connect_timeout=5&pool_timeout=5
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [database]
+    restart: "no"
+    logging: *logging
+
+  app:
+    image: balam-web:${APP_VERSION:-local}
+    build:
+      context: .
+      target: runner
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN:?Define DOMAIN in .env}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+        SITE_INDEXING_ENABLED: ${SITE_INDEXING_ENABLED:-false}
+    restart: unless-stopped
+    init: true
+    environment:
+      NEXT_PUBLIC_SITE_URL: https://${DOMAIN:?Define DOMAIN in .env}
+      NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+      SITE_INDEXING_ENABLED: ${SITE_INDEXING_ENABLED:-false}
+      DATABASE_URL: postgresql://balam_app:${APP_DATABASE_PASSWORD:?Define APP_DATABASE_PASSWORD in .env}@db:5432/balam?schema=public&connection_limit=5&connect_timeout=5&pool_timeout=5
+      BOOKINGS_ENABLED: ${BOOKINGS_ENABLED:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      NODE_OPTIONS: --max-old-space-size=768
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - app_cache:/app/.next/cache
+    networks: [frontend, database, outbound]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 1g
+    stop_grace_period: 30s
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Define DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Define ACME_EMAIL in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [frontend, outbound]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    mem_limit: 256m
+    logging: *logging
+
+networks:
+  frontend:
+    internal: true
+  database:
+    internal: true
+  outbound:
+
+volumes:
+  postgres_data:
+  app_cache:
+  caddy_data:
+  caddy_config:

@@ -12,3 +12,18 @@
 .reviewPrice { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; align-self:stretch; border-top:1px solid var(--balam-line); padding-top:16px; margin-top:6px; }
 .reviewPrice > span { font-size:10px; color:var(--balam-muted); }
 .review .reviewPrice > strong { font:500 32px/1.1 var(--font-text); letter-spacing:-.04em; }
+
+.botTrap { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden; }
+
+.dialog { --booking-fraction:92svh; --booking-max-height:min(var(--booking-fraction),calc(var(--booking-viewport-height,100svh) - 16px)); max-height:var(--booking-max-height); }
+.window { height:min(820px,calc(var(--booking-max-height) - 2px)); }
+@media(max-width:600px) { .dialog { --booking-fraction:94svh; } }
+.dialog[data-compact="true"] { top:calc(var(--booking-offset-top,0px) + 8px); bottom:auto; margin:0 auto; }
+.dialog[data-compact="true"] .header { padding:10px 20px; }
+.dialog[data-compact="true"] .header p { margin-bottom:4px; font-size:9px; }
+.dialog[data-compact="true"] .header h2 { font-size:26px; }
+.dialog[data-compact="true"] .stepper { padding:10px 20px; }
+.dialog[data-compact="true"] .stepper li { padding-bottom:6px; gap:4px; }
+.dialog[data-compact="true"] .stepNumber { font-size:16px; }
+.dialog[data-compact="true"] .navigation { padding:10px 20px; }
+.dialog[data-compact="true"] .step h3 { font-size:26px; }

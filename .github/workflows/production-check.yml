@@ -1,0 +1,107 @@
+name: Production readiness
+on:
+  push:
+    branches: [main, codex/balam-web]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    env:
+      NEXT_PUBLIC_SITE_URL: https://ci.balam.test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Browser launch checks without analytics
+        run: pnpm test:launch
+        env:
+          START_STANDALONE: "true"
+          EXPECT_ANALYTICS: "false"
+          SITE_INDEXING_ENABLED: "false"
+
+  browser-consent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_SITE_URL: https://ci.balam.test
+      NEXT_PUBLIC_GA_ID: G-TEST12345
+      SITE_INDEXING_ENABLED: "true"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Consent and mobile browser checks (Google mocked)
+        run: pnpm test:launch
+        env:
+          START_STANDALONE: "true"
+          EXPECT_ANALYTICS: "true"
+          REVIEW_MOBILE: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-and-mobile
+          path: test-results/
+
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create isolated CI configuration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import secrets
+          Path('.env').write_text('DOMAIN=ci.balam.test\nACME_EMAIL=ci@example.com\nBOOKINGS_ENABLED=false\nPOSTGRES_PASSWORD=' + secrets.token_hex(32) + '\nAPP_DATABASE_PASSWORD=' + secrets.token_hex(32) + '\n')
+          PY
+      - run: docker compose config --quiet
+      - run: docker compose build --pull app migrate
+      - name: Reject incomplete live booking configuration before startup
+        run: |
+          if docker compose run --rm --no-deps -e BOOKINGS_ENABLED=true app; then
+            echo "Unexpected startup with incomplete live booking configuration" >&2
+            exit 1
+          fi
+      - name: Validate reverse proxy configuration
+        run: docker run --rm -e DOMAIN=ci.balam.test -e ACME_EMAIL=ci@example.com -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
+      - name: Start PostgreSQL, apply migration, and boot production server
+        run: docker compose -f compose.yaml -f deploy/compose.smoke.yaml up -d --wait app
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node deploy/smoke.mjs
+      - name: Runtime database role can read bookings
+        run: docker compose exec -T app node -e 'const {PrismaClient}=require("@prisma/client");const db=new PrismaClient();db.booking.count().then(n=>{if(n!==0)process.exitCode=1}).catch(()=>{process.exitCode=1}).finally(()=>db.$disconnect())'
+      - name: Migration is repeatable and backups can be restored
+        run: |
+          docker compose run --rm --no-deps migrate
+          backup=$(bash deploy/backup.sh)
+          docker compose exec -T db createdb -U balam balam_restore_test
+          docker compose exec -T db pg_restore -U balam -d balam_restore_test --no-owner --no-privileges --exit-on-error < "$backup"
+          docker compose exec -T db psql -U balam -d balam_restore_test -v ON_ERROR_STOP=1 < prisma/app-permissions.sql
+          docker compose exec -T db psql -U balam -d balam_restore_test -Atc 'SELECT count(*) FROM "_prisma_migrations" WHERE finished_at IS NOT NULL;' | grep -qx 1
+      - name: Diagnostics
+        if: failure()
+        run: docker compose logs --tail=100 app migrate db
+      - name: Remove disposable CI volumes
+        if: always()
+        run: docker compose -f compose.yaml -f deploy/compose.smoke.yaml down --volumes

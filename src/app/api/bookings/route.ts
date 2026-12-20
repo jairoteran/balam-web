@@ -4,10 +4,12 @@ import { bookingDb } from "@/lib/booking-db";
 import { slotsFor, overlaps } from "@/lib/booking-schedule";
 import { sendBookingEmail } from "@/lib/booking-email";
 import { bookingRequestSchema } from "@/lib/booking-validation";
+import { bookingOriginAllowed, bookingRateLimit } from "@/lib/request-security";
 export async function POST(request: Request) {
   if (!bookingReady()) return Response.json({ error: "La agenda está en modo de prueba. No se guardan ni se confirman citas." }, { status: 503 });
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return Response.json({ error: "Origen no permitido." }, { status: 403 });
+  if (!bookingOriginAllowed(request)) return Response.json({ error: "Origen no permitido." }, { status: 403 });
+  const limit = bookingRateLimit(request);
+  if (!limit.allowed) return Response.json({ error: "Demasiados intentos. Espera unos minutos y vuelve a intentarlo." }, { status: 429, headers: { "Retry-After": String(limit.retryAfter), "Cache-Control": "no-store" } });
   if (!request.headers.get("content-type")?.startsWith("application/json")) return Response.json({ error: "Formato no permitido." }, { status: 415 });
   const raw = await request.text();
   if (raw.length > 4096) return Response.json({ error: "Solicitud demasiado grande." }, { status: 413 });

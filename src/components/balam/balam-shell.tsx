@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { BookingDialog } from "./booking-dialog";
 import { SiteHeader, PageNavigation } from "./site-navigation";
 import { SiteFooter } from "./site-footer";
+import { PrivacyPreferences } from "./privacy-preferences";
 import s from "./balam.module.css";
 
 const BookingContext = createContext<{
@@ -56,6 +57,7 @@ export function BalamShell({ children }: { children: React.ReactNode }) {
         <PageNavigation />
         {children}
         <SiteFooter />
+        <PrivacyPreferences />
 
         <BookingDialog key={bookingRevision} open={bookingOpen} initialService={service} onDismiss={() => setBookingOpen(false)} />
 

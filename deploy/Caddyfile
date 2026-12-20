@@ -1,0 +1,16 @@
+{
+    email {$ACME_EMAIL}
+    admin off
+}
+
+{$DOMAIN} {
+    encode zstd gzip
+    header Strict-Transport-Security "max-age=31536000"
+
+    # Caddy supplies sanitized forwarding headers. The application has no host port.
+    request_body /api/bookings {
+        max_size 8KB
+    }
+    reverse_proxy app:3000
+    # Access logging is intentionally not enabled. Container operational logs rotate.
+}

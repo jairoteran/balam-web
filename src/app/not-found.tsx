@@ -1,25 +1,5 @@
 import Link from "next/link";
-
+import s from "@/components/balam/status-page.module.css";
 export default function BalamNotFound() {
-  return (
-    <main
-      id="contenido-balam"
-      style={{ padding: "100px 24px", maxWidth: 900, margin: "auto" }}
-    >
-      <h1>Este servicio no está disponible.</h1>
-      <p style={{ marginTop: 24 }}>
-        Puedes consultar las categorías de nuestra carta de belleza.
-      </p>
-      <Link
-        href="/servicios"
-        style={{
-          display: "inline-flex",
-          padding: "16px 0",
-          textDecoration: "underline",
-        }}
-      >
-        Ver los servicios de BALAM
-      </Link>
-    </main>
-  );
+ return <main id="contenido-balam" className={s.page}><p className={s.number}>404</p><h1>No encontramos esta página.</h1><p>Puede que la dirección haya cambiado o que este servicio ya no esté disponible. Puedes continuar desde Inicio o explorar los cuidados de BALAM.</p><div className={s.actions}><Link href="/">Volver a Inicio</Link><Link href="/servicios">Explorar servicios</Link></div></main>;
 }

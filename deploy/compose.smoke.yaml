@@ -1,0 +1,5 @@
+# CI/local Docker testing only. Never add this override on the public VPS.
+services:
+  app:
+    ports:
+      - "127.0.0.1:3101:3000"
