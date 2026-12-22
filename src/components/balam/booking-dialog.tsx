@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { BookingCatalog } from "@/lib/booking-config";
 import { AnimatedStepProgress, AnimatedBookingStep } from "./animated-booking";
+import { matchesService } from "./service-search";
 import { BookingCalendar, fullDate } from "./booking-calendar";
 import b from "./booking.module.css";
 import { PRIVACY_NOTICE_VERSION } from "@/lib/legal-version";
@@ -143,7 +144,7 @@ function BookingForm({ initialService, onBusy }: { initialService: string; onBus
     finally { setSaving(false); onBusy(false); }
   }
   const categories = catalog ? [...new Map(catalog.services.map(s => [s.category, s.categoryName])).entries()] : [];
-  const visible = catalog?.services.filter(s => (!category || category === s.category) && s.name.toLocaleLowerCase("es").includes(search.toLocaleLowerCase("es"))) || [];
+  const visible = catalog?.services.filter(s => (!category || category === s.category) && matchesService(s, s.category, search)) || [];
   const names = ["Servicio", "Profesional", "Fecha y hora", "Tus datos"];
   const canContinue = !!catalog && !loading && (step === 0 ? !!chosen : step === 1 ? !!professional : !!date && !!time && !slotLoading && slots.includes(time));
   return <div className={b.layout}>

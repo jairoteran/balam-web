@@ -6,26 +6,39 @@ export function normalizeSearch(value: string) {
     .replace(/semi[ -]+permanente/g, "semipermanente").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-export function matchesService(service: BalamService, category: string, query: string) {
+const categoryTerms: Record<string, string> = {
+  maquillaje: "maquillaje makeup",
+  faciales: "cuidado facial faciales rostro cosmetologia",
+  corporales: "cuidado corporal corporales cuerpo",
+  novias: "novia novias boda matrimonio",
+  estetica: "medicina estetica",
+};
+
+const synonyms: [RegExp, string][] = [
+  [/botox/, "toxina botulinica"],
+  [/dermapen/, "microneedling microagujas"],
+  [/rinomodelacion/, "nariz"],
+  [/antiage/, "antiedad anti edad"],
+  [/caballeros/, "hombre hombres masculina barba"],
+  [/depilacion/, "depilar"],
+  [/lifting/, "curvatura"],
+  [/masaje/, "masajes"],
+  [/graduacion/, "grado"],
+  [/melasma/, "manchas"],
+];
+
+export function matchesService(service: Pick<BalamService, "name">, category: string, query: string) {
   const name = normalizeSearch(service.name);
-  let aliases = "";
-  if (category === "maquillaje") aliases = "maquillaje makeup";
+  let aliases = categoryTerms[category] || "";
   if (category === "mirada") aliases = /ceja|henna|depilacion/.test(name) ? "cejas ceja brows" : "pestanas pestana lashes";
   if (category === "unas") aliases = name.includes("pedicura") ? "pies pedicure" : "manos unas manicura manicure";
-  if (category === "faciales") aliases = "facial faciales rostro";
-  if (category === "corporales") aliases = "corporal corporales cuerpo";
-  if (category === "novias") aliases = "novia novias boda";
-  if (category === "estetica") aliases = "medicina estetica";
+  for (const [pattern, words] of synonyms) {
+    if (pattern.test(name)) aliases += " " + words;
+  }
   const haystack = `${name} ${aliases}`;
-  return normalizeSearch(query).split(" ").filter(Boolean).every(term => haystack.includes(term));
+  const normalized = normalizeSearch(query);
+  if (/^(cejas( y)? pestanas|pestanas( y)? cejas)$/.test(normalized)) return category === "mirada";
+  const terms = normalized.split(" ").filter(Boolean);
+  const keywords = terms.filter(term => !["a", "de", "del", "la", "las", "el", "los", "con", "para", "y"].includes(term));
+  return (keywords.length ? keywords : terms).every(term => haystack.includes(term));
 }
-
-export const serviceVisuals: Record<string, { image: string; alt: string; featured?: string }> = {
-  maquillaje: { image: "noir", alt: "Inspiración de maquillaje con labios rojos", featured: "Maquillaje natural" },
-  mirada: { image: "mirada", alt: "Inspiración de una mirada definida y cejas cuidadas", featured: "Lifting de pestañas" },
-  unas: { image: "detail", alt: "Aplicación de esmalte rojo en una manicura", featured: "Manicura semipermanente" },
-  faciales: { image: "facial-cream", alt: "Fotografía de referencia de aplicación de crema facial", featured: "Limpieza facial profunda" },
-  corporales: { image: "body-cream", alt: "Fotografía de referencia de cuidado corporal con crema", featured: "Masaje de espalda" },
-  novias: { image: "bride", alt: "Inspiración de maquillaje para novia", featured: "Maquillaje de novia" },
-  estetica: { image: "aesthetic-man", alt: "Fotografía de referencia de cuidado estético masculino" },
-};

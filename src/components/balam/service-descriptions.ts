@@ -165,9 +165,72 @@ export function getServiceDescription(name: string): ServiceDescription {
   return description;
 }
 
-/** Brief catalogue copy; the complete explanation stays in the detail panel. */
+// Keep comparisons short and complete. Clinical guidance stays in the full description.
+const teasers: Record<string, string> = {
+  "Bioestimulador Radiesse": "Inyectable a base de hidroxiapatita de calcio. La zona se define en consulta.",
+  "NCTF": "Línea de productos de FILLMED para la piel. Consulta qué presentación se utilizaría.",
+  "Exosomas": "Consulta qué producto se propone, qué evidencia tiene y si su uso está autorizado.",
+  "Principio activo + Dermapen": "Técnica con microagujas que requiere evaluar el producto y su uso sobre la piel.",
+  "Botox · tercio superior": "Valoración de las líneas de expresión de la parte superior del rostro.",
+  "Botox · full face": "Plan de toxina botulínica para varias zonas del rostro, según valoración.",
+  "Rinomodelación · 1 jeringa": "Valoración del perfil nasal para un posible relleno temporal.",
+  "Anclaje: pómulos y mentón · 3 jeringas": "Consulta sobre el contorno de los pómulos y el mentón.",
+  "Armonización facial": "Plan individual que considera tus facciones y las zonas que te gustaría tratar.",
+  "Hilos tensores para reposición facial": "Evaluación de hilos de soporte temporal para zonas concretas del rostro.",
+  "Hilos para redensificación cutánea": "Consulta sobre el tipo de hilo y su indicación según las características de tu piel.",
+
+  "Limpieza facial profunda": "Limpieza de la piel con productos elegidos según las necesidades de tu rostro.",
+  "Hidratación facial especializada": "Texturas y productos hidratantes adaptados a tu tipo de piel.",
+  "Tratamiento antiage": "Cuidado cosmético de los cambios que notas en la piel con el paso del tiempo.",
+  "Tratamiento para melasma": "Valoración de las manchas y del cuidado cosmético que puede acompañar tu tratamiento.",
+  "Tratamiento para el acné": "Cuidado de la piel con tendencia al acné según el estado de las lesiones.",
+  "Limpieza equilibrante para caballeros": "Limpieza facial que tiene en cuenta la barba, el afeitado y la sensibilidad.",
+  "Drenaje linfático facial": "Técnica manual suave para el rostro, sujeta a valoración previa.",
+  "Depilación facial": "Elige las zonas del rostro y consulta qué técnica se adapta a tu piel.",
+
+  "Masaje reductor": "Masaje manual centrado en zonas específicas del cuerpo.",
+  "Reafirmación corporal": "Cuidado estético enfocado en la apariencia de firmeza de la piel.",
+  "Tratamiento anticelulitis": "Cuidado de la textura de la piel en zonas con celulitis.",
+  "Tratamiento antiestrías": "Valoración del aspecto de las estrías y de las opciones para tu piel.",
+  "Drenaje linfático corporal": "Técnica manual especializada que requiere valorar la causa de la hinchazón.",
+  "Masaje de piedras calientes": "Masaje de relajación con piedras a temperatura controlada.",
+  "Quiromasaje": "Masaje manual con presión y ritmo adaptados a la zona que elijas.",
+  "Masaje de espalda": "Una sesión centrada en la espalda, con la presión que te resulte cómoda.",
+  "Tratamiento para pies cansados": "Cuidado de bienestar para dar un descanso a tus pies.",
+
+  "Extensiones clásicas": "Fibras individuales para definir cada pestaña con un acabado discreto.",
+  "Extensiones híbridas": "Mezcla de fibras individuales y pequeños abanicos para dar textura.",
+  "Extensiones volumen": "Abanicos de fibras para una línea de pestañas más densa.",
+  "Efectos de pestañas en tendencia": "Diseño de largos y texturas a partir de una referencia que te guste.",
+  "Mantenimiento de extensiones": "Revisión del crecimiento y reposición de fibras según el estado de tu aplicación.",
+  "Retiro de extensiones": "Retiro profesional de las fibras con un método compatible con el adhesivo.",
+  "Lifting de pestañas": "Curvatura temporal de tus propias pestañas, sin añadir extensiones.",
+  "Lifting efecto rímel": "Curvatura con un acabado más marcado, inspirado en el efecto del rímel.",
+  "Laminado de cejas": "Fijación temporal del vello en la dirección que prefieras.",
+  "Diseño de cejas / visagismo": "Trazo de las cejas según tus facciones y la dirección del vello.",
+  "Depilación con hilo": "Perfilado con hilo para trabajar pequeñas zonas del contorno de las cejas.",
+  "Depilación con navaja": "Perfilado superficial del vello en zonas concretas.",
+  "Depilación con cera": "Retiro del vello desde la raíz con cera adecuada para la zona.",
+  "Henna + laminado de cejas": "Color con henna y fijación temporal para definir la forma de tus cejas.",
+  "Pestañas punto a punto": "Pequeños grupos de pestañas para dar definición en puntos concretos.",
+
+  "Maquillaje de novia": "Un maquillaje para tu boda que combina con tu vestido y tu estilo.",
+  "Prueba de maquillaje": "Prueba tonos, cobertura y acabados antes de decidir el maquillaje de tu boda.",
+  "Maquillaje y peinado de novia": "Maquillaje y peinado coordinados con el vestido y los accesorios.",
+  "Maquillaje de larga duración para novia": "Productos y fijación elegidos pensando en lo que durará tu celebración.",
+
+  "Maquillaje natural": "Cobertura ligera y tonos suaves que dejan ver la textura de tu piel.",
+  "Maquillaje social": "Un acabado más elaborado para reuniones, cenas o celebraciones.",
+  "Maquillaje Glam": "Piel luminosa y ojos protagonistas, con la intensidad que prefieras.",
+  "Maquillaje Full Glam": "Más contraste en los ojos y mayor definición de las facciones.",
+  "Maquillaje con pestañas premium": "Maquillaje con pestañas elegidas según la forma de tus ojos y el efecto que buscas.",
+  "Graduación": "Tonos que combinan con tu vestuario para la ceremonia y las fotos.",
+  "Cumpleaños": "Elige tus colores y el acabado que quieres llevar a tu fiesta.",
+  "Quinceañera": "Maquillaje para tus quince años en armonía con tu vestido y tu estilo.",
+  "Reina y eventos especiales": "Maquillaje pensado para el escenario, la pasarela o una presentación.",
+  "Maquillaje artístico": "Color, formas y trazos a partir de un personaje o una idea visual.",
+};
+
 export function getServiceTeaser(name: string): string {
-  const summary = getServiceDescription(name).summary;
-  const sentence = summary.match(/^.*?[.!?](?:\s|$)/u)?.[0].trim() || summary;
-  return sentence.length <= 150 ? sentence : sentence.slice(0,147).replace(/\s+\S*$/, "") + "…";
+  return teasers[name] ?? getServiceDescription(name).summary.split(". ")[0] + ".";
 }

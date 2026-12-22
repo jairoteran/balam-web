@@ -1,5 +1,5 @@
 "use client";
-import { Suspense,useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { business } from "@/lib/business";
 import { categories,type BalamService } from "./services";
@@ -10,8 +10,14 @@ import { ServiceInformation } from "./service-information";
 import { useBalamBooking } from "./balam-shell";
 import p from "./interior-pages.module.css";
 function Photo({name,alt,className="",priority=false}:{name:string;alt:string;className?:string;priority?:boolean}) { return <div className={`${p.photo} ${className}`}><img src={`/${name}-960.webp`} srcSet={`/${name}-480.webp 480w, /${name}-960.webp 960w, /${name}-1600.webp 1600w`} sizes="(max-width:700px) 100vw, 55vw" alt={alt} width="960" height="1200" loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"}/></div>; }
-export function BalamServices() { return <main id="contenido-balam" className={p.page}><div className={p.container}><header className={p.catalogHeading}><div><p className={p.eyebrow}>Servicios & cuidados</p><h1>Encuentra <em>tu cuidado.</em></h1></div><p>Elige una especialidad.<br />Conoce la técnica. Hazla tuya.</p></header><Suspense fallback={<p role="status">Preparando el catálogo…</p>}><ServiceDiscovery/></Suspense><p className={p.footnote}>Conoce la técnica y lo incluido antes de elegir. El precio se muestra en la revisión final de la reserva. Fotografías de inspiración.</p></div></main>; }
-export function BalamServiceCategory({categoryId}:{categoryId:string}) { const category=categories.find(c=>c.id===categoryId)!;return <main id="contenido-balam" className={p.page}><div className={p.container}><header className={p.catalogHeading}><div><p className={p.eyebrow}>La carta BALAM</p><h1>{category.name}</h1></div><Link className={p.textLink} href="/servicios">Explorar todo el catálogo</Link></header><Suspense fallback={<p role="status">Preparando los servicios…</p>}><ServiceDiscovery categoryId={categoryId}/></Suspense><p className={p.footnote}>{categoryId==='estetica'?'Los procedimientos requieren valoración, profesional habilitado, consentimiento informado y presupuesto individual.':'Consulta los complementos y lo incluido antes de tu cita.'} Fotografías de inspiración.</p></div></main>; }
+export function BalamServices() {
+  return <ServiceDiscovery />;
+}
+
+export function BalamServiceCategory({ categoryId }: { categoryId: string }) {
+  return <ServiceDiscovery categoryId={categoryId} />;
+}
+
 export function BalamBridal() {
  const {prepare}=useBalamBooking();const [selected,setSelected]=useState<BalamService|null>(null);const services=categories.find(c=>c.id==='novias')!.services;
  return <main id="contenido-balam" className={p.page}><section className={p.bridalHero} aria-labelledby="bridal-title"><div className={p.bridalWords}><p className={p.eyebrow}>Novias BALAM · Ambato</p><h1 id="bridal-title">Tu día.<br /><em>Tu forma<br />de brillar.</em></h1><p>Que el maquillaje acompañe tu emoción. Explora tu estilo, comparte tus referencias y prepara cada detalle de tu gran día.</p><a href="#bridal-options" className={p.button}>Encontrar mi opción</a><span>Una fecha especial. Un look que se sienta tuyo.</span></div><div className={p.bridalArt}><Photo name="bride" alt="Inspiración de maquillaje para una novia" priority/><div className={p.bridalStamp}><span>Beauty</span><em>with feeling.</em></div></div></section>
